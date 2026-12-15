@@ -1,0 +1,52 @@
+name: Actualizar despachos
+
+on:
+  schedule:
+    # Lunes, miércoles y viernes a las 08:00 hora de España.
+    # Con "timezone" GitHub ajusta solo el cambio de hora de invierno/verano.
+    - cron: "0 8 * * 1,3,5"
+      timezone: "Europe/Madrid"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-despachos
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Buscar y evaluar locales
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/actualizar_despachos.py
+
+      - name: Guardar datos.json si ha cambiado
+        run: |
+          if git diff --quiet -- datos.json && git ls-files --error-unmatch datos.json >/dev/null 2>&1; then
+            echo "datos.json no ha cambiado."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add datos.json
+          git commit -m "Actualizar datos de despachos ($(TZ=Europe/Madrid date +'%Y-%m-%d %H:%M'))"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
