@@ -24,7 +24,7 @@ from zoneinfo import ZoneInfo
 
 from apify_client import ApifyClient
 from google import genai
-from google.genai import types
+from google.genai import errors, types
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATOS = RAIZ / "datos.json"
@@ -57,7 +57,9 @@ ESPERA_MAXIMA_APIFY = timedelta(seconds=300)  # y nosotros dejamos de esperar al
 TIEMPO_MAXIMO_GEMINI_SEG = 6 * 60  # lo que no dé tiempo a evaluar se evalúa en la siguiente ejecución
 TIMEOUT_LLAMADA_GEMINI_MS = 60_000
 
-MODELO_GEMINI = "gemini-2.5-flash"
+MODELO_GEMINI = "gemini-3.5-flash-lite"
+# Errores de modelo o de clave: no tiene sentido reintentar.
+ERRORES_GEMINI_FATALES = {401, 403, 404}
 PROMPT = """
 Eres un analista inmobiliario especializado en normativa de Registro Sanitario para clínicas de psicología en La Rioja (Logroño).
 
@@ -349,6 +351,12 @@ def evaluar(cliente: genai.Client, anuncio: dict) -> dict | None:
             ia["modelo"] = MODELO_GEMINI
             ia["fecha_evaluacion"] = date.today().isoformat()
             return ia
+        except errors.APIError as error:
+            if error.code in ERRORES_GEMINI_FATALES:
+                log(f"Error {error.code} de Gemini (modelo o clave API): {error}")
+                sys.exit("Proceso detenido: revisa el modelo de Gemini o el secreto GEMINI_API_KEY.")
+            log(f"  Aviso: Gemini falló con {anuncio['id']} (intento {intento + 1}/3): {error}")
+            time.sleep(5 * (intento + 1))
         except Exception as error:  # noqa: BLE001 - se reintenta y, si no, se deja para la próxima vez
             log(f"  Aviso: Gemini falló con {anuncio['id']} (intento {intento + 1}/3): {error}")
             time.sleep(5 * (intento + 1))
