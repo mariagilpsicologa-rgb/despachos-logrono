@@ -1,8 +1,8 @@
 {
-  "ultima_actualizacion": "2026-12-16T20:17:40+01:00",
-  "resumen_diario": "Hoy hay 17 locales viables de 462 anuncios activos, y han entrado 381 anuncios nuevos (11 viables). Ningún anuncio ha bajado de precio.",
+  "ultima_actualizacion": "2026-12-16T20:44:12+01:00",
+  "resumen_diario": "Hoy hay 19 locales viables de 462 anuncios activos, y han entrado 0 anuncios nuevos (0 viables). Ningún anuncio ha bajado de precio.",
   "total_activos": 462,
-  "total_viables": 17,
+  "total_viables": 19,
   "anuncios": [
     {
       "id": "107384804",
@@ -31,7 +31,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 9,
         "descartado": false,
@@ -79,7 +79,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 9,
         "descartado": false,
@@ -127,7 +127,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 9,
         "descartado": false,
@@ -143,6 +143,54 @@
           "Climatizado"
         ],
         "resumen_sanitario": "Al estar en planta baja a pie de calle cumple perfectamente con la accesibilidad exigida en La Rioja. Es necesario verificar en la visita la distribución interior para confirmar que se pueden habilitar al menos dos despachos y una sala de espera independientes.",
+        "modelo": "gemini-3.5-flash-lite",
+        "version_criterios": 3,
+        "fecha_evaluacion": "2026-12-16"
+      }
+    },
+    {
+      "id": "112698570",
+      "tipo": "Local",
+      "titulo": "Local en Calle escultor Daniel, Zona Avda. de Madrid, Logroño",
+      "url": "https://www.idealista.com/inmueble/112698570/",
+      "precio_actual": 880,
+      "superficie_m2": 173.0,
+      "direccion": "Local en Calle escultor Daniel, Zona Avda. de Madrid, Logroño",
+      "barrio": "Zona Avda. de Madrid",
+      "distrito": "Zona Avda. de Madrid",
+      "municipio": "Logroño",
+      "planta": "bj",
+      "ascensor": null,
+      "exterior": null,
+      "estancias": null,
+      "banos": 2,
+      "foto": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-P/0/id.pro.es.image.master/ea/58/6c/1479051433.jpg",
+      "descripcion": "Local en c/ escultor daniel, junto avenida de madrid. 153 m2 utiles. Ha sido una mutua. Varias salas acondicionadas. Luminarias, mucha luz. Para entrar a trabajar. Ideal para oficina.",
+      "latitud": 42.4524266,
+      "longitud": -2.4460464,
+      "precio_inicial": 880,
+      "bajada_precio": 0,
+      "cambio_desde_ultima_vez": 0,
+      "fecha_primera_vez": "2026-12-16",
+      "fecha_ultima_vez": "2026-12-16",
+      "dias_publicado": 0,
+      "activo": true,
+      "nuevo": false,
+      "ia": {
+        "puntuacion": 9,
+        "descartado": false,
+        "motivo_descarte": null,
+        "zona_normalizada": "Otra periferia",
+        "presupuesto_estado": "En presupuesto",
+        "aparcamiento": "No seguro",
+        "despachos_estimados": "Varias salas",
+        "etiquetas": [
+          "Cota cero",
+          "Ya fue mutua",
+          "Para entrar",
+          "2 baños"
+        ],
+        "resumen_sanitario": "El local está en planta baja y ya ha funcionado como mutua, lo que facilita enormemente la obtención del Registro Sanitario en La Rioja. En la visita se debe verificar la accesibilidad completa del aseo y el estado de la climatización.",
         "modelo": "gemini-3.5-flash-lite",
         "version_criterios": 3,
         "fecha_evaluacion": "2026-12-16"
@@ -341,6 +389,54 @@
       }
     },
     {
+      "id": "112679527",
+      "tipo": "Local",
+      "titulo": "Local en Parque San Miguel, 6, San Adrián - Siete Infantes, Logroño",
+      "url": "https://www.idealista.com/inmueble/112679527/",
+      "precio_actual": 750,
+      "superficie_m2": 105.0,
+      "direccion": "Local en Parque San Miguel, 6, San Adrián - Siete Infantes, Logroño",
+      "barrio": "San Adrián - Siete Infantes",
+      "distrito": "San Adrián - Siete Infantes",
+      "municipio": "Logroño",
+      "planta": "bj",
+      "ascensor": null,
+      "exterior": null,
+      "estancias": null,
+      "banos": 1,
+      "foto": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-P/0/id.pro.es.image.master/60/94/a8/1478411405.jpg",
+      "descripcion": "Local acondicionado para empezar a trabajar sin ningún tipo de inversión, en Parque San Miguel, frente al un parque ideal para montar cualquier tipo de negocio Rodeado de todo tipo de servicios, amueblado con armarios empotrados, estanterías y puestos de trabajo, sala de juntas  105 metros útiles, distribuidos en 1 sala de reuniones y varios puestos, 1 baño y calefacción sin olvida que consta con muchísima luz Destacando la zona muy demandada y con mucha afluencia Zona residencial de mucho paso y totalmente asentada.",
+      "latitud": 42.459021,
+      "longitud": -2.4645873,
+      "precio_inicial": 750,
+      "bajada_precio": 0,
+      "cambio_desde_ultima_vez": 0,
+      "fecha_primera_vez": "2026-12-16",
+      "fecha_ultima_vez": "2026-12-16",
+      "dias_publicado": 0,
+      "activo": true,
+      "nuevo": false,
+      "ia": {
+        "puntuacion": 8,
+        "descartado": false,
+        "motivo_descarte": null,
+        "zona_normalizada": "Otra periferia",
+        "presupuesto_estado": "En presupuesto",
+        "aparcamiento": "No seguro",
+        "despachos_estimados": "No especificado",
+        "etiquetas": [
+          "Planta baja",
+          "Acondicionado",
+          "105 m²",
+          "Climatizado"
+        ],
+        "resumen_sanitario": "Al estar en planta baja y completamente acondicionado, el local cumple con los requisitos iniciales para el Registro Sanitario. En la visita se deberá verificar la accesibilidad del baño y la distribución real para asegurar la privacidad de los despachos de psicología.",
+        "modelo": "gemini-3.5-flash-lite",
+        "version_criterios": 3,
+        "fecha_evaluacion": "2026-12-16"
+      }
+    },
+    {
       "id": "105819659",
       "tipo": "Local",
       "titulo": "Local en Calle Piqueras, Cascajos - Piqueras, Logroño",
@@ -367,7 +463,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 8,
         "descartado": false,
@@ -415,7 +511,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 8,
         "descartado": false,
@@ -511,7 +607,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 7,
         "descartado": false,
@@ -559,7 +655,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 7,
         "descartado": false,
@@ -607,7 +703,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 7,
         "descartado": false,
@@ -703,7 +799,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 7,
         "descartado": false,
@@ -751,7 +847,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 7,
         "descartado": false,
@@ -799,7 +895,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 7,
         "descartado": false,
@@ -895,7 +991,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 5,
         "descartado": true,
@@ -1039,7 +1135,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -1134,7 +1230,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -1278,7 +1374,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -1421,7 +1517,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -1469,7 +1565,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -1517,7 +1613,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -1564,7 +1660,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -1612,7 +1708,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -1756,7 +1852,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -1804,7 +1900,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -1852,7 +1948,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -1900,7 +1996,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -1948,7 +2044,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -1996,7 +2092,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -2044,7 +2140,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -2092,7 +2188,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -2140,7 +2236,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -2188,7 +2284,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -2236,7 +2332,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -2284,7 +2380,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -2380,7 +2476,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -2428,7 +2524,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -2476,7 +2572,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -2492,6 +2588,54 @@
           "Climatizado"
         ],
         "resumen_sanitario": "Aunque el espacio está acondicionado y cuenta con superficie suficiente, al estar en una primera planta sin ascensor no cumple con la normativa de accesibilidad básica para obtener el Registro Sanitario. Sería necesario verificar si existe algún tipo de elevador o si la descripción del baño (mencionado en texto pero a 0 en datos) cumple con la normativa.",
+        "modelo": "gemini-3.5-flash-lite",
+        "version_criterios": 3,
+        "fecha_evaluacion": "2026-12-16"
+      }
+    },
+    {
+      "id": "107888545",
+      "tipo": "Local",
+      "titulo": "Local en Calle la Cigüeña, Ayuntamiento, Logroño",
+      "url": "https://www.idealista.com/inmueble/107888545/",
+      "precio_actual": 900,
+      "superficie_m2": 115.0,
+      "direccion": "Local en Calle la Cigüeña, Ayuntamiento, Logroño",
+      "barrio": "Ayuntamiento",
+      "distrito": "Ayuntamiento",
+      "municipio": "Logroño",
+      "planta": "bj",
+      "ascensor": null,
+      "exterior": null,
+      "estancias": null,
+      "banos": 0,
+      "foto": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-P/0/id.pro.es.image.master/fe/ff/46/1327369358.jpg",
+      "descripcion": "ADRA360 Inmobiliaria Traspasa Local ubicado en C/Cigüeña. El Local se encuentra en pleno funcionamiento. Cuenta con 3 salas diferenciadas, atención al público, almacén y baño. ¿QUE ES ADRA360 INMOBILIARIA TÉCNICA? Cualquier posibilidad que se le venga a la cabeza para que este local sea su negocio de futuro, no dude en consultárnoslo, nosotros le asesoraremos encantados. La experiencia de 20 años diseñando locales está a su total disposición en Adra360. Por todo esto, Adra Inmobiliaria Técnica no se limita a intermediar en la venta o alquiler de inmuebles. Adra360 cuenta con departamentos propios de ingeniería, arquitectura y decoración. De esta manera, podemos acompañarte de principio a fin, cubriendo todas las necesidades para la puesta en marcha de tu negocio. Les atendemos personalmente en nuestra Oficina Inmobiliaria en la esquina de C/ Sagasta con Hermanos Moroy (Al lado del Mercado de Abastos)Las visitas con nuestros Técnicos e Ingenieros se hacen de manera gratuita, infórmese para agendarlas. [IW].",
+      "latitud": 42.466478,
+      "longitud": -2.435052,
+      "precio_inicial": 900,
+      "bajada_precio": 0,
+      "cambio_desde_ultima_vez": 0,
+      "fecha_primera_vez": "2026-12-16",
+      "fecha_ultima_vez": "2026-12-16",
+      "dias_publicado": 0,
+      "activo": true,
+      "nuevo": false,
+      "ia": {
+        "puntuacion": 4,
+        "descartado": true,
+        "motivo_descarte": "La calle Cigüeña está en zona centro/Ayuntamiento, un área con aparcamiento regulado de pago (zona azul) y alta dificultad para aparcar gratis, lo que incumple los criterios del cliente.",
+        "zona_normalizada": "Centro",
+        "presupuesto_estado": "En presupuesto",
+        "aparcamiento": "De pago (zona azul)",
+        "despachos_estimados": "3",
+        "etiquetas": [
+          "Cota cero",
+          "3 salas",
+          "Ayuntamiento",
+          "Traspaso"
+        ],
+        "resumen_sanitario": "El local es una planta baja con 3 salas, lo cual es muy positivo para el registro sanitario. Sin embargo, hay que verificar el estado exacto del baño y las condiciones de ventilación, además de descartarlo por la ubicación y problemas de aparcamiento.",
         "modelo": "gemini-3.5-flash-lite",
         "version_criterios": 3,
         "fecha_evaluacion": "2026-12-16"
@@ -2524,7 +2668,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -2620,7 +2764,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -2668,7 +2812,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 4,
         "descartado": true,
@@ -2763,7 +2907,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -2811,7 +2955,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3003,7 +3147,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3099,7 +3243,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3147,7 +3291,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3195,7 +3339,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3242,7 +3386,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3289,7 +3433,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3337,7 +3481,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3385,7 +3529,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3432,7 +3576,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3480,7 +3624,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3528,7 +3672,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3576,7 +3720,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3624,7 +3768,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3672,7 +3816,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3720,7 +3864,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3768,7 +3912,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3816,7 +3960,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3864,7 +4008,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3911,7 +4055,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -3959,7 +4103,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4055,7 +4199,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4103,7 +4247,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4151,7 +4295,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4199,7 +4343,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4247,7 +4391,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4295,7 +4439,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4343,7 +4487,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4390,7 +4534,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4438,7 +4582,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4486,7 +4630,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4534,7 +4678,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4582,7 +4726,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4630,7 +4774,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4726,7 +4870,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4774,7 +4918,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4822,7 +4966,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4870,7 +5014,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4918,7 +5062,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -4966,7 +5110,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -5014,7 +5158,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -5062,7 +5206,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -5109,7 +5253,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -5157,7 +5301,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -5205,7 +5349,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -5253,7 +5397,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -5301,7 +5445,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 3,
         "descartado": true,
@@ -5443,7 +5587,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -5491,7 +5635,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -5538,7 +5682,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -5634,7 +5778,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -5682,7 +5826,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -5730,7 +5874,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -5825,7 +5969,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -5873,7 +6017,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -5921,7 +6065,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -5968,7 +6112,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -6255,7 +6399,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -6303,7 +6447,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -6351,7 +6495,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -6398,7 +6542,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -6494,7 +6638,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -6542,7 +6686,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -6590,7 +6734,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -6637,7 +6781,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -6685,7 +6829,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -6733,7 +6877,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -6780,7 +6924,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -6827,7 +6971,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -6875,7 +7019,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -6923,7 +7067,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -6971,7 +7115,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7019,7 +7163,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7066,7 +7210,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7114,7 +7258,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7209,7 +7353,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7256,7 +7400,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7304,7 +7448,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7351,7 +7495,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7399,7 +7543,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7447,7 +7591,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7495,7 +7639,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7543,7 +7687,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7591,7 +7735,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7639,7 +7783,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7687,7 +7831,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7735,7 +7879,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7783,7 +7927,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7831,7 +7975,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7879,7 +8023,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7926,7 +8070,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -7974,7 +8118,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -8022,7 +8166,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -8069,7 +8213,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -8117,7 +8261,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -8165,7 +8309,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -8213,7 +8357,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -8261,7 +8405,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -8309,7 +8453,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -8357,7 +8501,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -8405,7 +8549,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -8453,7 +8597,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -8501,7 +8645,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -8549,7 +8693,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -8597,7 +8741,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -8644,7 +8788,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -8691,7 +8835,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -8739,7 +8883,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 2,
         "descartado": true,
@@ -8834,7 +8978,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -8877,7 +9021,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -8920,7 +9064,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -9011,7 +9155,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -9054,7 +9198,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -9097,7 +9241,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -9140,7 +9284,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -9231,7 +9375,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -9317,7 +9461,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -9360,7 +9504,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -9403,7 +9547,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -9536,7 +9680,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -9622,7 +9766,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -9665,7 +9809,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -9804,7 +9948,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -9890,7 +10034,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -9933,7 +10077,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -9976,7 +10120,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -10019,7 +10163,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -10062,7 +10206,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -10105,7 +10249,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -10287,7 +10431,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -10330,7 +10474,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -10373,7 +10517,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -10416,7 +10560,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -10459,7 +10603,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -10502,7 +10646,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -10545,7 +10689,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -10588,7 +10732,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -10631,7 +10775,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -10679,7 +10823,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -10722,7 +10866,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -10765,7 +10909,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -10985,7 +11129,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11028,7 +11172,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11071,7 +11215,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11114,7 +11258,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11157,7 +11301,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11200,7 +11344,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11243,7 +11387,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11286,7 +11430,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11329,7 +11473,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11372,7 +11516,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11415,7 +11559,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11458,7 +11602,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11506,7 +11650,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11596,7 +11740,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11644,7 +11788,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11826,7 +11970,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11869,7 +12013,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11917,7 +12061,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -11960,7 +12104,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12003,7 +12147,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12046,7 +12190,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12089,7 +12233,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12132,7 +12276,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12175,7 +12319,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12218,7 +12362,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12261,7 +12405,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12304,7 +12448,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12347,7 +12491,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12390,7 +12534,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12476,7 +12620,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12519,7 +12663,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12562,7 +12706,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12605,7 +12749,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12653,7 +12797,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12744,7 +12888,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12787,7 +12931,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12830,7 +12974,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12873,7 +13017,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12916,7 +13060,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -12959,7 +13103,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13002,7 +13146,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13045,7 +13189,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13091,7 +13235,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13134,7 +13278,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13177,7 +13321,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13224,7 +13368,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13272,7 +13416,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13401,7 +13545,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13444,7 +13588,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13487,7 +13631,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13530,7 +13674,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13578,7 +13722,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13621,7 +13765,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13664,7 +13808,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13707,7 +13851,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13750,7 +13894,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13793,7 +13937,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13879,7 +14023,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13922,7 +14066,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -13965,7 +14109,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14061,7 +14205,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14104,7 +14248,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14147,7 +14291,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14190,7 +14334,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14233,7 +14377,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14281,7 +14425,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14324,7 +14468,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14367,7 +14511,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14410,7 +14554,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14453,7 +14597,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14500,7 +14644,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14543,7 +14687,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14586,7 +14730,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14629,7 +14773,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14864,7 +15008,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14912,7 +15056,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14955,7 +15099,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -14998,7 +15142,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15046,7 +15190,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15183,7 +15327,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15226,7 +15370,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15269,7 +15413,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15312,7 +15456,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15407,7 +15551,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15450,7 +15594,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15493,7 +15637,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15541,7 +15685,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15588,7 +15732,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15636,7 +15780,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15727,7 +15871,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15770,7 +15914,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15813,7 +15957,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15861,7 +16005,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15909,7 +16053,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15921,6 +16065,54 @@
         "etiquetas": [],
         "resumen_sanitario": "Descartado automáticamente por precio o superficie, sin análisis.",
         "modelo": "regla",
+        "version_criterios": 3,
+        "fecha_evaluacion": "2026-12-16"
+      }
+    },
+    {
+      "id": "108009226",
+      "tipo": "Local",
+      "titulo": "Local en Calle General Vara de Rey, Jesuitas, Logroño",
+      "url": "https://www.idealista.com/inmueble/108009226/",
+      "precio_actual": 800,
+      "superficie_m2": 100.0,
+      "direccion": "Local en Calle General Vara de Rey, Jesuitas, Logroño",
+      "barrio": "Jesuitas",
+      "distrito": "Centro",
+      "municipio": "Logroño",
+      "planta": "bj",
+      "ascensor": null,
+      "exterior": null,
+      "estancias": null,
+      "banos": 0,
+      "foto": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-P/0/id.pro.es.image.master/5c/bf/a6/1331036680.jpg",
+      "descripcion": "ADRA360 Inmobiliaria Alquila Local en C/General Vara De rey. Distribuido en zona atención al cliente, almacén y entreplanta ¿QUE ES ADRA360 INMOBILIARIA TÉCNICA? Cualquier posibilidad que se le venga a la cabeza para que este local sea su negocio de futuro, no dude en consultárnoslo, nosotros le asesoraremos encantados. La experiencia de 20 años diseñando locales está a su total disposición en Adra360. Por todo esto, Adra Inmobiliaria Técnica no se limita a intermediar en la venta o alquiler de inmuebles. Adra360 cuenta con departamentos propios de ingeniería, arquitectura y decoración. De esta manera, podemos acompañarte de principio a fin, cubriendo todas las necesidades para la puesta en marcha de tu negocio. Les atendemos personalmente en nuestra Oficina Inmobiliaria en la esquina de C/ Sagasta con Hermanos Moroy (Al lado del Mercado de Abastos). Las visitas con nuestros Técnicos e Ingenieros se hacen de manera gratuita, infórmese para agendarlas. [IW].",
+      "latitud": 42.4588395,
+      "longitud": -2.4455143,
+      "precio_inicial": 800,
+      "bajada_precio": 0,
+      "cambio_desde_ultima_vez": 0,
+      "fecha_primera_vez": "2026-12-16",
+      "fecha_ultima_vez": "2026-12-16",
+      "dias_publicado": 0,
+      "activo": true,
+      "nuevo": false,
+      "ia": {
+        "puntuacion": 1,
+        "descartado": true,
+        "motivo_descarte": "Ubicado en la zona céntrica de General Vara de Rey (aparcamiento regulado/difícil y zona excluida por el cliente), no dispone de baños y requiere reforma integral (local distribuido en zona de atención al cliente y almacén con entreplanta).",
+        "zona_normalizada": "Centro",
+        "presupuesto_estado": "En presupuesto",
+        "aparcamiento": "De pago (zona azul)",
+        "despachos_estimados": "No especificado",
+        "etiquetas": [
+          "Cota cero",
+          "Sin baño",
+          "Requiere reforma",
+          "Zona céntrica"
+        ],
+        "resumen_sanitario": "El local está descartado por ubicarse en el centro con aparcamiento de pago y por carecer de aseos, un requisito imprescindible para el Registro Sanitario. Además, su distribución requiere una obra importante para adecuarlo a consulta psicológica.",
+        "modelo": "gemini-3.5-flash-lite",
         "version_criterios": 3,
         "fecha_evaluacion": "2026-12-16"
       }
@@ -15952,7 +16144,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -15995,7 +16187,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16043,7 +16235,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16134,7 +16326,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16177,7 +16369,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16225,7 +16417,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16273,7 +16465,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16321,7 +16513,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16364,7 +16556,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16412,7 +16604,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16460,7 +16652,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16508,7 +16700,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16551,7 +16743,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16594,7 +16786,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16637,7 +16829,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16680,7 +16872,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16727,7 +16919,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16775,7 +16967,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16823,7 +17015,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16866,7 +17058,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16914,7 +17106,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -16962,7 +17154,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17010,7 +17202,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17058,7 +17250,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17106,7 +17298,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17154,7 +17346,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17270,6 +17462,53 @@
       }
     },
     {
+      "id": "112020200",
+      "tipo": "Local",
+      "titulo": "Local en Calle General Vara de Rey, 26, Gran Vía, Logroño",
+      "url": "https://www.idealista.com/inmueble/112020200/",
+      "precio_actual": 1000,
+      "superficie_m2": 320.0,
+      "direccion": "Local en Calle General Vara de Rey, 26, Gran Vía, Logroño",
+      "barrio": "Gran Vía",
+      "distrito": "Centro",
+      "municipio": "Logroño",
+      "planta": null,
+      "ascensor": null,
+      "exterior": null,
+      "estancias": null,
+      "banos": 0,
+      "foto": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-P/0/id.pro.es.image.master/d8/d2/7f/1456032003.jpg",
+      "descripcion": "",
+      "latitud": 42.4617569,
+      "longitud": -2.4457499,
+      "precio_inicial": 1000,
+      "bajada_precio": 0,
+      "cambio_desde_ultima_vez": 0,
+      "fecha_primera_vez": "2026-12-16",
+      "fecha_ultima_vez": "2026-12-16",
+      "dias_publicado": 0,
+      "activo": true,
+      "nuevo": false,
+      "ia": {
+        "puntuacion": 1,
+        "descartado": true,
+        "motivo_descarte": "El local está ubicado en la zona Centro (Gran Vía), la cual está explícitamente descartada por ubicación y problemas de aparcamiento regulado (zona azul), además de no tener baños especificados y carecer de descripción sobre su estado.",
+        "zona_normalizada": "Centro",
+        "presupuesto_estado": "En presupuesto",
+        "aparcamiento": "De pago (zona azul)",
+        "despachos_estimados": "No especificado",
+        "etiquetas": [
+          "Centro Logroño",
+          "Zona azul",
+          "Sin baños"
+        ],
+        "resumen_sanitario": "Inviable por ubicación en centro saturado con ORA y falta de datos sobre accesibilidad y baños. Para el registro sanitario requeriría verificar la existencia de al menos un aseo adaptado y ventilación adecuada, lo cual parece improbable con los datos aportados.",
+        "modelo": "gemini-3.5-flash-lite",
+        "version_criterios": 3,
+        "fecha_evaluacion": "2026-12-16"
+      }
+    },
+    {
       "id": "110697488",
       "tipo": "Local",
       "titulo": "Local en Calle Vitoria, Gran Vía, Logroño",
@@ -17296,7 +17535,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17344,7 +17583,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17392,7 +17631,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17440,7 +17679,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17487,7 +17726,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17530,7 +17769,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17573,7 +17812,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17619,7 +17858,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17667,7 +17906,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17714,7 +17953,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17762,7 +18001,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17858,7 +18097,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17906,7 +18145,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17949,7 +18188,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -17992,7 +18231,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18250,7 +18489,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18293,7 +18532,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18336,7 +18575,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18379,7 +18618,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18422,7 +18661,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18465,7 +18704,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18508,7 +18747,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18551,7 +18790,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18594,7 +18833,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18637,7 +18876,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18680,7 +18919,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18723,7 +18962,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18766,7 +19005,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18809,7 +19048,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18852,7 +19091,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18895,7 +19134,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18938,7 +19177,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -18981,7 +19220,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -19024,7 +19263,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -19067,7 +19306,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true,
+      "nuevo": false,
       "ia": {
         "puntuacion": 1,
         "descartado": true,
@@ -19110,7 +19349,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "104897279",
@@ -19139,7 +19378,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "105069452",
@@ -19168,7 +19407,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "110286471",
@@ -19197,7 +19436,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "104600903",
@@ -19226,7 +19465,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "102368409",
@@ -19255,7 +19494,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "102340020",
@@ -19284,7 +19523,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "104165055",
@@ -19313,7 +19552,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "109470641",
@@ -19342,7 +19581,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "109461230",
@@ -19371,7 +19610,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "109449128",
@@ -19400,7 +19639,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "103359160",
@@ -19429,7 +19668,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "99623023",
@@ -19458,7 +19697,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "111618960",
@@ -19487,7 +19726,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "107458480",
@@ -19516,7 +19755,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "102704092",
@@ -19545,7 +19784,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "112266806",
@@ -19603,7 +19842,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "108890012",
@@ -19632,7 +19871,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "107092674",
@@ -19661,7 +19900,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "111896737",
@@ -19690,7 +19929,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "101570285",
@@ -19719,7 +19958,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "102226781",
@@ -19748,36 +19987,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
-    },
-    {
-      "id": "112679527",
-      "tipo": "Local",
-      "titulo": "Local en Parque San Miguel, 6, San Adrián - Siete Infantes, Logroño",
-      "url": "https://www.idealista.com/inmueble/112679527/",
-      "precio_actual": 750,
-      "superficie_m2": 105.0,
-      "direccion": "Local en Parque San Miguel, 6, San Adrián - Siete Infantes, Logroño",
-      "barrio": "San Adrián - Siete Infantes",
-      "distrito": "San Adrián - Siete Infantes",
-      "municipio": "Logroño",
-      "planta": "bj",
-      "ascensor": null,
-      "exterior": null,
-      "estancias": null,
-      "banos": 1,
-      "foto": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-P/0/id.pro.es.image.master/60/94/a8/1478411405.jpg",
-      "descripcion": "Local acondicionado para empezar a trabajar sin ningún tipo de inversión, en Parque San Miguel, frente al un parque ideal para montar cualquier tipo de negocio Rodeado de todo tipo de servicios, amueblado con armarios empotrados, estanterías y puestos de trabajo, sala de juntas  105 metros útiles, distribuidos en 1 sala de reuniones y varios puestos, 1 baño y calefacción sin olvida que consta con muchísima luz Destacando la zona muy demandada y con mucha afluencia Zona residencial de mucho paso y totalmente asentada.",
-      "latitud": 42.459021,
-      "longitud": -2.4645873,
-      "precio_inicial": 750,
-      "bajada_precio": 0,
-      "cambio_desde_ultima_vez": 0,
-      "fecha_primera_vez": "2026-12-16",
-      "fecha_ultima_vez": "2026-12-16",
-      "dias_publicado": 0,
-      "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "105820592",
@@ -19806,36 +20016,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
-    },
-    {
-      "id": "108009226",
-      "tipo": "Local",
-      "titulo": "Local en Calle General Vara de Rey, Jesuitas, Logroño",
-      "url": "https://www.idealista.com/inmueble/108009226/",
-      "precio_actual": 800,
-      "superficie_m2": 100.0,
-      "direccion": "Local en Calle General Vara de Rey, Jesuitas, Logroño",
-      "barrio": "Jesuitas",
-      "distrito": "Centro",
-      "municipio": "Logroño",
-      "planta": "bj",
-      "ascensor": null,
-      "exterior": null,
-      "estancias": null,
-      "banos": 0,
-      "foto": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-P/0/id.pro.es.image.master/5c/bf/a6/1331036680.jpg",
-      "descripcion": "ADRA360 Inmobiliaria Alquila Local en C/General Vara De rey. Distribuido en zona atención al cliente, almacén y entreplanta ¿QUE ES ADRA360 INMOBILIARIA TÉCNICA? Cualquier posibilidad que se le venga a la cabeza para que este local sea su negocio de futuro, no dude en consultárnoslo, nosotros le asesoraremos encantados. La experiencia de 20 años diseñando locales está a su total disposición en Adra360. Por todo esto, Adra Inmobiliaria Técnica no se limita a intermediar en la venta o alquiler de inmuebles. Adra360 cuenta con departamentos propios de ingeniería, arquitectura y decoración. De esta manera, podemos acompañarte de principio a fin, cubriendo todas las necesidades para la puesta en marcha de tu negocio. Les atendemos personalmente en nuestra Oficina Inmobiliaria en la esquina de C/ Sagasta con Hermanos Moroy (Al lado del Mercado de Abastos). Las visitas con nuestros Técnicos e Ingenieros se hacen de manera gratuita, infórmese para agendarlas. [IW].",
-      "latitud": 42.4588395,
-      "longitud": -2.4455143,
-      "precio_inicial": 800,
-      "bajada_precio": 0,
-      "cambio_desde_ultima_vez": 0,
-      "fecha_primera_vez": "2026-12-16",
-      "fecha_ultima_vez": "2026-12-16",
-      "dias_publicado": 0,
-      "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "112265144",
@@ -19864,7 +20045,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "108986095",
@@ -19893,7 +20074,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "103442868",
@@ -19922,7 +20103,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "88319159",
@@ -19951,7 +20132,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "111180141",
@@ -19980,7 +20161,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "112173520",
@@ -20009,7 +20190,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "104897287",
@@ -20038,7 +20219,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "106740421",
@@ -20067,7 +20248,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "110605713",
@@ -20096,65 +20277,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
-    },
-    {
-      "id": "112698570",
-      "tipo": "Local",
-      "titulo": "Local en Calle escultor Daniel, Zona Avda. de Madrid, Logroño",
-      "url": "https://www.idealista.com/inmueble/112698570/",
-      "precio_actual": 880,
-      "superficie_m2": 173.0,
-      "direccion": "Local en Calle escultor Daniel, Zona Avda. de Madrid, Logroño",
-      "barrio": "Zona Avda. de Madrid",
-      "distrito": "Zona Avda. de Madrid",
-      "municipio": "Logroño",
-      "planta": "bj",
-      "ascensor": null,
-      "exterior": null,
-      "estancias": null,
-      "banos": 2,
-      "foto": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-P/0/id.pro.es.image.master/ea/58/6c/1479051433.jpg",
-      "descripcion": "Local en c/ escultor daniel, junto avenida de madrid. 153 m2 utiles. Ha sido una mutua. Varias salas acondicionadas. Luminarias, mucha luz. Para entrar a trabajar. Ideal para oficina.",
-      "latitud": 42.4524266,
-      "longitud": -2.4460464,
-      "precio_inicial": 880,
-      "bajada_precio": 0,
-      "cambio_desde_ultima_vez": 0,
-      "fecha_primera_vez": "2026-12-16",
-      "fecha_ultima_vez": "2026-12-16",
-      "dias_publicado": 0,
-      "activo": true,
-      "nuevo": true
-    },
-    {
-      "id": "107888545",
-      "tipo": "Local",
-      "titulo": "Local en Calle la Cigüeña, Ayuntamiento, Logroño",
-      "url": "https://www.idealista.com/inmueble/107888545/",
-      "precio_actual": 900,
-      "superficie_m2": 115.0,
-      "direccion": "Local en Calle la Cigüeña, Ayuntamiento, Logroño",
-      "barrio": "Ayuntamiento",
-      "distrito": "Ayuntamiento",
-      "municipio": "Logroño",
-      "planta": "bj",
-      "ascensor": null,
-      "exterior": null,
-      "estancias": null,
-      "banos": 0,
-      "foto": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-P/0/id.pro.es.image.master/fe/ff/46/1327369358.jpg",
-      "descripcion": "ADRA360 Inmobiliaria Traspasa Local ubicado en C/Cigüeña. El Local se encuentra en pleno funcionamiento. Cuenta con 3 salas diferenciadas, atención al público, almacén y baño. ¿QUE ES ADRA360 INMOBILIARIA TÉCNICA? Cualquier posibilidad que se le venga a la cabeza para que este local sea su negocio de futuro, no dude en consultárnoslo, nosotros le asesoraremos encantados. La experiencia de 20 años diseñando locales está a su total disposición en Adra360. Por todo esto, Adra Inmobiliaria Técnica no se limita a intermediar en la venta o alquiler de inmuebles. Adra360 cuenta con departamentos propios de ingeniería, arquitectura y decoración. De esta manera, podemos acompañarte de principio a fin, cubriendo todas las necesidades para la puesta en marcha de tu negocio. Les atendemos personalmente en nuestra Oficina Inmobiliaria en la esquina de C/ Sagasta con Hermanos Moroy (Al lado del Mercado de Abastos)Las visitas con nuestros Técnicos e Ingenieros se hacen de manera gratuita, infórmese para agendarlas. [IW].",
-      "latitud": 42.466478,
-      "longitud": -2.435052,
-      "precio_inicial": 900,
-      "bajada_precio": 0,
-      "cambio_desde_ultima_vez": 0,
-      "fecha_primera_vez": "2026-12-16",
-      "fecha_ultima_vez": "2026-12-16",
-      "dias_publicado": 0,
-      "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "102204935",
@@ -20183,7 +20306,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "110791659",
@@ -20212,7 +20335,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "107833147",
@@ -20241,7 +20364,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "110676673",
@@ -20270,36 +20393,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
-    },
-    {
-      "id": "112020200",
-      "tipo": "Local",
-      "titulo": "Local en Calle General Vara de Rey, 26, Gran Vía, Logroño",
-      "url": "https://www.idealista.com/inmueble/112020200/",
-      "precio_actual": 1000,
-      "superficie_m2": 320.0,
-      "direccion": "Local en Calle General Vara de Rey, 26, Gran Vía, Logroño",
-      "barrio": "Gran Vía",
-      "distrito": "Centro",
-      "municipio": "Logroño",
-      "planta": null,
-      "ascensor": null,
-      "exterior": null,
-      "estancias": null,
-      "banos": 0,
-      "foto": "https://img4.idealista.com/blur/WEB_DETAIL_TOP-XL-P/0/id.pro.es.image.master/d8/d2/7f/1456032003.jpg",
-      "descripcion": "",
-      "latitud": 42.4617569,
-      "longitud": -2.4457499,
-      "precio_inicial": 1000,
-      "bajada_precio": 0,
-      "cambio_desde_ultima_vez": 0,
-      "fecha_primera_vez": "2026-12-16",
-      "fecha_ultima_vez": "2026-12-16",
-      "dias_publicado": 0,
-      "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "110961713",
@@ -20328,7 +20422,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "91033150",
@@ -20357,7 +20451,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "91033167",
@@ -20386,7 +20480,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "112869473",
@@ -20415,7 +20509,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     },
     {
       "id": "35495417",
@@ -20444,7 +20538,7 @@
       "fecha_ultima_vez": "2026-12-16",
       "dias_publicado": 0,
       "activo": true,
-      "nuevo": true
+      "nuevo": false
     }
   ]
 }
