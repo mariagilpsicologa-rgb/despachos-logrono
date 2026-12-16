@@ -18,7 +18,7 @@ import json
 import os
 import sys
 import time
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -50,7 +50,12 @@ BUSQUEDAS = [
         "propertyType": "offices",
     },
 ]
-MAX_ANUNCIOS_POR_BUSQUEDA = 300
+# Límites para que el workflow sea rápido y nunca se quede colgado.
+MAX_ANUNCIOS_POR_BUSQUEDA = 40
+TIEMPO_MAXIMO_APIFY = timedelta(seconds=240)  # Apify corta la búsqueda a los 4 minutos
+ESPERA_MAXIMA_APIFY = timedelta(seconds=300)  # y nosotros dejamos de esperar al minuto 5 pase lo que pase
+TIEMPO_MAXIMO_GEMINI_SEG = 6 * 60  # lo que no dé tiempo a evaluar se evalúa en la siguiente ejecución
+TIMEOUT_LLAMADA_GEMINI_MS = 60_000
 
 MODELO_GEMINI = "gemini-2.5-flash"
 PROMPT = """
@@ -171,13 +176,18 @@ def normalizar(item: dict, tipo: str) -> dict | None:
     }
 
 
-def descargar_anuncios(token: str) -> dict[str, dict]:
-    """Ejecuta las dos búsquedas. Si alguna falla, se detiene sin tocar datos.json,
-    para no marcar como inactivos anuncios que simplemente no se han podido leer."""
+def descargar_anuncios(token: str) -> tuple[dict[str, dict], set[str]]:
+    """Ejecuta las dos búsquedas. Si una falla, lo avisa y sigue con la siguiente.
+
+    Devuelve los anuncios y los tipos ("Local", "Oficina") cuya búsqueda ha sido
+    completa. Solo en esos tipos se marcan como inactivos los anuncios que ya no
+    aparecen: si una búsqueda falla o llega al límite de resultados, no sabemos si
+    los que faltan se han retirado o simplemente no se han leído."""
     cliente = ApifyClient(token)
     anuncios: dict[str, dict] = {}
+    tipos_completos: set[str] = set()
     for busqueda in BUSQUEDAS:
-        log(f"Buscando {busqueda['nombre']} en Idealista: {busqueda['url']}")
+        log(f"Inicio de la búsqueda de {busqueda['nombre']} en Idealista: {busqueda['url']}")
         entrada = {
             "operation": "rent",
             "propertyType": busqueda["propertyType"],
@@ -185,14 +195,35 @@ def descargar_anuncios(token: str) -> dict[str, dict]:
             "location": "Logroño",
             "maxPrice": str(PRECIO_MAXIMO),
             "maxItems": MAX_ANUNCIOS_POR_BUSQUEDA,
+            "fetchDetails": False,  # solo el listado: entrar ficha por ficha es ~50 veces más lento
             "sortBy": "mostRecent",
         }
-        run = cliente.actor(ACTOR_ID).call(run_input=entrada, logger=None)
-        if run is None or str(run.status).split(".")[-1].upper() != "SUCCEEDED":
-            estado = getattr(run, "status", "desconocido")
-            sys.exit(f"La búsqueda de {busqueda['tipo']} en Apify no terminó bien (estado: {estado}).")
+        try:
+            run = cliente.actor(ACTOR_ID).call(
+                run_input=entrada,
+                max_items=MAX_ANUNCIOS_POR_BUSQUEDA,
+                run_timeout=TIEMPO_MAXIMO_APIFY,
+                wait_duration=ESPERA_MAXIMA_APIFY,
+                logger=None,
+            )
+            estado = str(getattr(run, "status", "desconocido")).split(".")[-1].upper()
+            if run is None:
+                raise RuntimeError("Apify no devolvió ninguna ejecución")
+            if estado != "SUCCEEDED":
+                log(f"  Aviso: la búsqueda de {busqueda['nombre']} terminó con estado {estado}; "
+                    "se usan los anuncios que haya podido leer.")
+            items = list(cliente.dataset(run.default_dataset_id).iterate_items())
+        except Exception as error:  # noqa: BLE001 - una búsqueda fallida no debe parar el resto
+            log(f"  Error en la búsqueda de {busqueda['nombre']}: {error}. Se continúa con la siguiente.")
+            continue
+
+        log(f"  Apify ha devuelto {len(items)} anuncios de {busqueda['nombre']}.")
+        if not items:
+            log(f"  Aviso: 0 resultados en {busqueda['nombre']}; se conservan los datos anteriores.")
+            continue
+
         total = 0
-        for item in cliente.dataset(run.default_dataset_id).iterate_items():
+        for item in items:
             anuncio = normalizar(item, busqueda["tipo"])
             if not anuncio:
                 continue
@@ -203,15 +234,22 @@ def descargar_anuncios(token: str) -> dict[str, dict]:
                 continue
             anuncios[anuncio["id"]] = anuncio
             total += 1
-        log(f"  {total} anuncios encontrados.")
-    return anuncios
+        log(f"  {total} anuncios de {busqueda['nombre']} válidos (Logroño y hasta {PRECIO_MAXIMO} €).")
+        if estado == "SUCCEEDED" and len(items) < MAX_ANUNCIOS_POR_BUSQUEDA:
+            tipos_completos.add(busqueda["tipo"])
+        else:
+            log(f"  La lista de {busqueda['nombre']} puede estar incompleta: "
+                "no se marcará ningún anuncio antiguo de este tipo como retirado.")
+    return anuncios, tipos_completos
 
 
 # ---------------------------------------------------------------------------
 # Comparación con los datos anteriores
 # ---------------------------------------------------------------------------
 
-def fusionar(anteriores: list[dict], actuales: dict[str, dict], hoy: date) -> tuple[list[dict], list[str]]:
+def fusionar(
+    anteriores: list[dict], actuales: dict[str, dict], tipos_completos: set[str], hoy: date
+) -> tuple[list[dict], list[str]]:
     previos = {str(a.get("id")): a for a in anteriores if a.get("id")}
     resultado: list[dict] = []
     nuevos: list[str] = []
@@ -247,6 +285,9 @@ def fusionar(anteriores: list[dict], actuales: dict[str, dict], hoy: date) -> tu
 
     for id_, previo in previos.items():
         if id_ in actuales:
+            continue
+        if previo.get("tipo") not in tipos_completos:
+            resultado.append({**previo, "nuevo": False})  # búsqueda incompleta o fallida: se deja como estaba
             continue
         retirado = {**previo, "activo": False, "nuevo": False, "cambio_desde_ultima_vez": 0}
         if previo.get("fecha_primera_vez"):
@@ -319,10 +360,18 @@ def evaluar_pendientes(api_key: str, anuncios: list[dict]) -> int:
     if not pendientes:
         log("No hay anuncios nuevos que evaluar con Gemini.")
         return 0
-    log(f"Evaluando {len(pendientes)} anuncios con Gemini ({MODELO_GEMINI})...")
-    cliente = genai.Client(api_key=api_key)
+    log(f"Evaluando {len(pendientes)} anuncios nuevos con Gemini ({MODELO_GEMINI})...")
+    cliente = genai.Client(
+        api_key=api_key, http_options=types.HttpOptions(timeout=TIMEOUT_LLAMADA_GEMINI_MS)
+    )
     evaluados = 0
-    for anuncio in pendientes:
+    inicio = time.monotonic()
+    for numero_anuncio, anuncio in enumerate(pendientes, start=1):
+        if time.monotonic() - inicio > TIEMPO_MAXIMO_GEMINI_SEG:
+            log(f"  Tiempo máximo de Gemini alcanzado; {len(pendientes) - numero_anuncio + 1} "
+                "anuncios quedan para la próxima ejecución.")
+            break
+        log(f"  [{numero_anuncio}/{len(pendientes)}] Evaluando {anuncio['id']}: {(anuncio.get('titulo') or '')[:70]}")
         ia = evaluar(cliente, anuncio)
         if ia:
             anuncio["ia"] = ia
@@ -379,8 +428,11 @@ def main() -> None:
 
     ahora = datetime.now(ZONA_HORARIA)
     datos = cargar_datos()
-    actuales = descargar_anuncios(apify_token)
-    anuncios, nuevos = fusionar(datos.get("anuncios") or [], actuales, ahora.date())
+    actuales, tipos_completos = descargar_anuncios(apify_token)
+    if not actuales:
+        log("Ninguna búsqueda ha devuelto anuncios; datos.json se queda como estaba.")
+        return
+    anuncios, nuevos = fusionar(datos.get("anuncios") or [], actuales, tipos_completos, ahora.date())
     log(f"{len(nuevos)} anuncios nuevos, {sum(1 for a in anuncios if not a['activo'])} retirados en total.")
 
     evaluar_pendientes(gemini_key, anuncios)
@@ -400,7 +452,9 @@ def main() -> None:
         "total_viables": sum(1 for a in anuncios if es_viable(a)),
         "anuncios": anuncios,
     }
+    log(f"Guardando datos.json ({len(anuncios)} anuncios)...")
     guardar_datos(datos)
+    log("datos.json guardado.")
     log(datos["resumen_diario"])
 
 
