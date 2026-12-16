@@ -62,7 +62,7 @@ MODELO_GEMINI = "gemini-3.5-flash-lite"
 # Errores de modelo o de clave: no tiene sentido reintentar.
 ERRORES_GEMINI_FATALES = {401, 403, 404}
 # Versión de los criterios: si se cambia el PROMPT, súbela y los anuncios se vuelven a evaluar.
-VERSION_CRITERIOS = 2
+VERSION_CRITERIOS = 3
 PROMPT = """
 Eres un analista inmobiliario especializado en normativa de Registro Sanitario para clínicas de psicología en La Rioja (Logroño).
 
@@ -74,6 +74,7 @@ CRITERIOS DEL CLIENTE:
 - Capacidad: Ideal 3 despachos + sala de espera + aseo (aprox. >= 85 m²). Aceptable si tiene al menos 2 despachos y superficie suficiente (>= 75 m²).
 - Zonas prioritarias (buen aparcamiento): La Cava, Cascajos, Yagüe, Valdegastea, Los Lirios, La Estrella, El Arco, El Campillo, Zona Oeste.
 - Zonas a DESCARTAR: Centro de Logroño (Gran Vía, Espolón, Casco Antiguo, Laurel, Portales, Vara de Rey céntrico) o cualquier zona donde el aparcamiento sea muy difícil.
+- Aparcamiento: los pacientes deben poder aparcar GRATIS y con facilidad cerca del local. Descartar si la calle o la zona está en aparcamiento regulado de pago (zona azul / ORA) o si solo hay parking de pago. Usa tu conocimiento de Logroño y lo que diga el anuncio; si no estás seguro, indícalo en "aparcamiento" como "No seguro".
 - Estado: SOLO listos para entrar (acondicionados). Descartar locales en bruto, de obra, diáfanos sin baño o que requieran reforma integral.
 
 CRITERIOS DE REGISTRO SANITARIO (LA RIOJA):
@@ -83,10 +84,11 @@ CRITERIOS DE REGISTRO SANITARIO (LA RIOJA):
 DEVUELVE EXACTAMENTE ESTE JSON:
 {
   "puntuacion": <entero del 1 al 10>,
-  "descartado": <true si incumple zona, estado en bruto, compartido o >1150€, false si es viable>,
+  "descartado": <true si incumple zona, aparcamiento de pago, estado en bruto, compartido o >1150€, false si es viable>,
   "motivo_descarte": "<texto breve si descartado=true, o null>",
   "zona_normalizada": "<La Cava | Cascajos | Yagüe | Valdegastea | Los Lirios | Otra periferia | Centro>",
   "presupuesto_estado": "<En presupuesto | Negociable | Fuera de presupuesto>",
+  "aparcamiento": "<Gratis y fácil | Gratis pero difícil | De pago (zona azul) | No seguro>",
   "despachos_estimados": "<número o 'No especificado'>",
   "etiquetas": ["<máximo 4 etiquetas cortas, ej: 'Cota cero', 'Ya fue clínica', 'Aseo adaptado', '3 despachos', 'Climatizado'>"],
   "resumen_sanitario": "<2 frases directas explicando por qué encaja o qué habría que verificar en la visita para el registro sanitario>"
@@ -99,6 +101,7 @@ CAMPOS_IA = (
     "motivo_descarte",
     "zona_normalizada",
     "presupuesto_estado",
+    "aparcamiento",
     "despachos_estimados",
     "etiquetas",
     "resumen_sanitario",
@@ -375,6 +378,7 @@ def descarte_por_precio(anuncio: dict) -> dict:
         "motivo_descarte": f"Precio superior a {PRECIO_DESCARTE} €/mes",
         "zona_normalizada": None,
         "presupuesto_estado": "Fuera de presupuesto",
+        "aparcamiento": None,
         "despachos_estimados": "No especificado",
         "etiquetas": [],
         "resumen_sanitario": "Descartado automáticamente por precio, sin análisis.",
