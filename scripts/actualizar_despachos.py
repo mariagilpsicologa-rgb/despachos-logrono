@@ -18,6 +18,7 @@ import json
 import os
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -53,11 +54,12 @@ BUSQUEDAS = [
     },
 ]
 # Límites para que el workflow sea rápido y nunca se quede colgado.
-MAX_ANUNCIOS_POR_BUSQUEDA = 300  # Logroño no llega a tanto: así se leen todos los anuncios, no solo los más recientes
+MAX_ANUNCIOS_POR_BUSQUEDA = 800  # Logroño no llega a tanto: así se leen todos los anuncios, no solo los más recientes
 TIEMPO_MAXIMO_APIFY = timedelta(seconds=360)  # Apify corta la búsqueda a los 6 minutos
 ESPERA_MAXIMA_APIFY = timedelta(seconds=420)  # y nosotros dejamos de esperar al minuto 7 pase lo que pase
 TIEMPO_MAXIMO_GEMINI_SEG = 12 * 60  # lo que no dé tiempo a evaluar se evalúa en la siguiente ejecución
 TIMEOUT_LLAMADA_GEMINI_MS = 60_000
+GEMINI_EN_PARALELO = 4
 
 MODELO_GEMINI = "gemini-3.5-flash-lite"
 # Errores de modelo o de clave: no tiene sentido reintentar.
@@ -423,18 +425,27 @@ def evaluar_pendientes(api_key: str, anuncios: list[dict]) -> int:
     cliente = genai.Client(
         api_key=api_key, http_options=types.HttpOptions(timeout=TIMEOUT_LLAMADA_GEMINI_MS)
     )
-    evaluados = 0
     inicio = time.monotonic()
-    for numero_anuncio, anuncio in enumerate(pendientes, start=1):
+    total = len(pendientes)
+
+    def evaluar_uno(numero_anuncio: int, anuncio: dict) -> bool | None:
         if time.monotonic() - inicio > TIEMPO_MAXIMO_GEMINI_SEG:
-            log(f"  Tiempo máximo de Gemini alcanzado; {len(pendientes) - numero_anuncio + 1} "
-                "anuncios quedan para la próxima ejecución.")
-            break
-        log(f"  [{numero_anuncio}/{len(pendientes)}] Evaluando {anuncio['id']}: {(anuncio.get('titulo') or '')[:70]}")
+            return None  # sin tiempo: queda para la próxima ejecución
+        log(f"  [{numero_anuncio}/{total}] Evaluando {anuncio['id']}: {(anuncio.get('titulo') or '')[:70]}")
         ia = evaluar(cliente, anuncio)
         if ia:
             anuncio["ia"] = ia
-            evaluados += 1
+            return True
+        return False
+
+    # Varias consultas a la vez: Gemini tarda unos segundos por anuncio y así cabe mucho más.
+    with ThreadPoolExecutor(max_workers=GEMINI_EN_PARALELO) as grupo:
+        futuros = [grupo.submit(evaluar_uno, n, a) for n, a in enumerate(pendientes, start=1)]
+        resultados = [f.result() for f in futuros]  # si un hilo pide parar (clave o modelo mal), se para aquí
+    evaluados = sum(1 for r in resultados if r)
+    sin_tiempo = sum(1 for r in resultados if r is None)
+    if sin_tiempo:
+        log(f"  Tiempo máximo de Gemini alcanzado; {sin_tiempo} anuncios quedan para la próxima ejecución.")
     log(f"  {evaluados} de {len(pendientes)} evaluados.")
     return evaluados
 
