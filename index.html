@@ -42,6 +42,10 @@
     background: var(--fondo); border: 1px solid var(--borde); border-radius: 10px;
     padding: 8px 14px; min-width: 120px;
   }
+  button.cifra { font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  button.cifra:hover { border-color: var(--acento); }
+  button.cifra.activa { background: var(--acento); border-color: var(--acento); color: #fff; }
+  button.cifra.activa span { color: #e6eef6; }
   .cifra b { display: block; font-size: 1.35rem; }
   .cifra span { color: var(--suave); font-size: .82rem; }
 
@@ -63,6 +67,7 @@
 
   main { padding: 18px 16px 40px; }
   .rejilla {
+    scroll-margin-top: 190px;
     display: grid; gap: 16px;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   }
@@ -134,6 +139,13 @@
         <option>Fuera de presupuesto</option>
       </select>
     </label>
+    <label class="campo">Aparcamiento
+      <select id="f-aparcamiento">
+        <option value="">Cualquiera</option>
+        <option value="gratis">Solo gratis</option>
+        <option value="facil">Solo gratis y fácil</option>
+      </select>
+    </label>
     <label class="campo">Tipo
       <select id="f-tipo">
         <option value="">Locales y oficinas</option>
@@ -173,6 +185,7 @@
   const $ = (id) => document.getElementById(id);
   const ORDEN_ZONAS = ["La Cava", "Cascajos", "Yagüe", "Valdegastea", "Los Lirios", "Otra periferia", "Centro"];
   let anuncios = [];
+  let vista = ""; // "", "viables", "presupuesto", "nuevos": la elige el recuadro pulsado
 
   const euros = (n) => n == null ? "—" : new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 }).format(n) + " €";
   const fecha = (txt) => {
@@ -213,7 +226,13 @@
     const pastillas = [];
     if (e.zona_normalizada) pastillas.push(`<span class="pastilla">${esc(e.zona_normalizada)}</span>`);
     if (e.presupuesto_estado) pastillas.push(`<span class="pastilla ${clasePresupuesto(e.presupuesto_estado)}">${esc(e.presupuesto_estado)}</span>`);
-    (e.etiquetas || []).forEach((t) => pastillas.push(`<span class="pastilla">${esc(t)}</span>`));
+    if (e.aparcamiento) {
+      const clase = e.aparcamiento === "Gratis y fácil" ? "ok" : e.aparcamiento.startsWith("Gratis") || e.aparcamiento === "No seguro" ? "neg" : "mal";
+      pastillas.push(`<span class="pastilla ${clase}">🅿️ ${esc(e.aparcamiento)}</span>`);
+    }
+    (e.etiquetas || [])
+      .filter((t) => t !== e.zona_normalizada && t !== e.presupuesto_estado)
+      .forEach((t) => pastillas.push(`<span class="pastilla">${esc(t)}</span>`));
     const lugar = [a.direccion, a.barrio].filter(Boolean).map(esc).join(" · ");
     const dias = a.dias_publicado != null ? `Visto hace ${a.dias_publicado} ${a.dias_publicado === 1 ? "día" : "días"}` : "";
     return `
@@ -240,6 +259,7 @@
     const zona = $("f-zona").value;
     const presupuesto = $("f-presupuesto").value;
     const tipo = $("f-tipo").value;
+    const aparcamiento = $("f-aparcamiento").value;
     const notaMin = Number($("f-nota").value);
     const verDescartados = $("f-descartados").checked;
     const verRetirados = $("f-retirados").checked;
@@ -248,11 +268,16 @@
 
     let lista = anuncios.filter((a) => {
       const e = ia(a);
+      if (vista === "viables" && !viable(a)) return false;
+      if (vista === "presupuesto" && !(viable(a) && e.presupuesto_estado === "En presupuesto")) return false;
+      if (vista === "nuevos" && !(a.activo && a.nuevo)) return false;
       if (!verRetirados && !a.activo) return false;
       if (!verDescartados && e.descartado) return false;
       if (zona && e.zona_normalizada !== zona) return false;
       if (presupuesto && e.presupuesto_estado !== presupuesto) return false;
       if (tipo && a.tipo !== tipo) return false;
+      if (aparcamiento === "gratis" && !String(e.aparcamiento || "").startsWith("Gratis")) return false;
+      if (aparcamiento === "facil" && e.aparcamiento !== "Gratis y fácil") return false;
       if (notaMin > 1 && (e.puntuacion || 0) < notaMin) return false;
       if (texto) {
         const todo = [a.titulo, a.direccion, a.barrio, a.distrito, a.descripcion, e.resumen_sanitario, e.zona_normalizada, ...(e.etiquetas || [])].join(" ").toLowerCase();
@@ -270,6 +295,7 @@
     }[orden];
     lista = lista.slice().sort((x, y) => (y.activo - x.activo) || (viable(y) - viable(x)) || comparar(x, y));
 
+    document.querySelectorAll("button.cifra").forEach((b) => b.classList.toggle("activa", b.dataset.vista === vista));
     $("rejilla").innerHTML = lista.map(tarjeta).join("");
     $("contador").textContent = `${lista.length} de ${anuncios.length} anuncios`;
     const vacio = $("vacio");
@@ -286,12 +312,23 @@
     $("resumen").textContent = datos.resumen_diario || "";
     const activos = anuncios.filter((a) => a.activo);
     const cifras = [
-      [activos.filter(viable).length, "viables"],
-      [activos.filter((a) => viable(a) && ia(a).presupuesto_estado === "En presupuesto").length, "en presupuesto"],
-      [activos.filter((a) => a.nuevo).length, "nuevos hoy"],
-      [activos.length, "anuncios activos"],
+      [activos.filter(viable).length, "viables", "viables"],
+      [activos.filter((a) => viable(a) && ia(a).presupuesto_estado === "En presupuesto").length, "en presupuesto", "presupuesto"],
+      [activos.filter((a) => a.nuevo).length, "nuevos", "nuevos"],
+      [activos.length, "anuncios activos", "todos"],
     ];
-    $("cifras").innerHTML = cifras.map(([n, t]) => `<div class="cifra"><b>${n}</b><span>${t}</span></div>`).join("");
+    $("cifras").innerHTML = cifras.map(([n, t, v]) =>
+      `<button type="button" class="cifra" data-vista="${v}" title="Ver ${t}"><b>${n}</b><span>${t}</span></button>`).join("");
+    document.querySelectorAll("button.cifra").forEach((b) => b.addEventListener("click", () => {
+      const v = b.dataset.vista;
+      vista = v === "todos" || v === vista ? "" : v;
+      if (v === "todos") { $("f-descartados").checked = true; }
+      if (vista) { $("f-descartados").checked = false; }
+      ["f-zona", "f-presupuesto", "f-aparcamiento", "f-tipo", "f-texto"].forEach((id) => { $(id).value = ""; });
+      $("f-nota").value = 1;
+      pintar();
+      $("rejilla").scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
   }
 
   function rellenarZonas() {
@@ -300,7 +337,7 @@
     $("f-zona").insertAdjacentHTML("beforeend", zonas.map((z) => `<option>${esc(z)}</option>`).join(""));
   }
 
-  ["f-zona", "f-presupuesto", "f-tipo", "f-nota", "f-orden", "f-texto", "f-descartados", "f-retirados"].forEach((id) =>
+  ["f-zona", "f-presupuesto", "f-aparcamiento", "f-tipo", "f-nota", "f-orden", "f-texto", "f-descartados", "f-retirados"].forEach((id) =>
     $(id).addEventListener("input", pintar)
   );
 
