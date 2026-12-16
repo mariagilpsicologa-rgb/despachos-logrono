@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locales para la clínica · Logroño</title>
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --fondo: #f6f5f2;
+    --tarjeta: #ffffff;
+    --texto: #1f2328;
+    --suave: #646b73;
+    --borde: #e3e1dc;
+    --verde: #1f7a4d;
+    --verde-claro: #e3f3ea;
+    --ambar: #9a6200;
+    --ambar-claro: #fbf0d9;
+    --rojo: #b3261e;
+    --rojo-claro: #fbe5e3;
+    --acento: #2f5d8a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.45;
+  }
+  header {
+    background: var(--tarjeta);
+    border-bottom: 1px solid var(--borde);
+    padding: 20px 16px 16px;
+  }
+  .contenedor { max-width: 1180px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 1.45rem; }
+  .actualizado { color: var(--suave); font-size: .9rem; margin: 0; }
+  .resumen { margin: 10px 0 0; font-size: 1rem; }
+  .cifras { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .cifra {
+    background: var(--fondo); border: 1px solid var(--borde); border-radius: 10px;
+    padding: 8px 14px; min-width: 120px;
+  }
+  .cifra b { display: block; font-size: 1.35rem; }
+  .cifra span { color: var(--suave); font-size: .82rem; }
+
+  .filtros {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--fondo); border-bottom: 1px solid var(--borde);
+    padding: 12px 16px;
+  }
+  .filtros .contenedor { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; }
+  .campo { display: flex; flex-direction: column; gap: 4px; font-size: .82rem; color: var(--suave); }
+  .campo select, .campo input[type=search] {
+    font: inherit; font-size: .95rem; color: var(--texto);
+    padding: 7px 9px; border: 1px solid var(--borde); border-radius: 8px; background: #fff;
+    min-width: 150px;
+  }
+  .campo input[type=range] { width: 160px; }
+  .casilla { display: flex; align-items: center; gap: 6px; font-size: .92rem; color: var(--texto); padding-bottom: 6px; }
+  .contador { margin-left: auto; font-size: .9rem; color: var(--suave); padding-bottom: 6px; }
+
+  main { padding: 18px 16px 40px; }
+  .rejilla {
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+  .tarjeta {
+    background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .tarjeta.descartado { opacity: .72; }
+  .tarjeta.retirado { opacity: .5; }
+  .foto { position: relative; aspect-ratio: 16 / 9; background: #e9e7e2; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .foto .sin-foto { position: absolute; inset: 0; display: grid; place-items: center; color: var(--suave); font-size: .9rem; }
+  .nota {
+    position: absolute; top: 10px; left: 10px;
+    width: 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 1.15rem; color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,.25);
+  }
+  .nota.alta { background: var(--verde); }
+  .nota.media { background: var(--ambar); }
+  .nota.baja { background: var(--rojo); }
+  .nota.sin { background: #8a8f96; font-size: .8rem; }
+  .marcas { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+  .marca { background: rgba(255,255,255,.95); border-radius: 999px; padding: 3px 9px; font-size: .76rem; font-weight: 600; }
+  .marca.nuevo { color: var(--acento); }
+  .marca.baja { color: var(--verde); }
+  .cuerpo { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .precio { font-size: 1.3rem; font-weight: 700; }
+  .precio small { font-size: .85rem; font-weight: 400; color: var(--suave); }
+  .titulo { font-size: .98rem; font-weight: 600; margin: 0; }
+  .datos { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .86rem; color: var(--suave); }
+  .pastillas { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pastilla { font-size: .78rem; padding: 3px 9px; border-radius: 999px; background: var(--fondo); border: 1px solid var(--borde); }
+  .pastilla.ok { background: var(--verde-claro); border-color: transparent; color: var(--verde); }
+  .pastilla.neg { background: var(--ambar-claro); border-color: transparent; color: var(--ambar); }
+  .pastilla.mal { background: var(--rojo-claro); border-color: transparent; color: var(--rojo); }
+  .descarte { font-size: .86rem; color: var(--rojo); background: var(--rojo-claro); border-radius: 8px; padding: 6px 10px; }
+  .sanitario { font-size: .9rem; margin: 0; }
+  .pie { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 6px; font-size: .82rem; color: var(--suave); }
+  .pie a { color: #fff; background: var(--acento); text-decoration: none; padding: 7px 12px; border-radius: 8px; font-size: .88rem; font-weight: 600; }
+  .vacio { text-align: center; color: var(--suave); padding: 50px 10px; }
+  @media (max-width: 600px) {
+    .contador { margin-left: 0; width: 100%; }
+    .rejilla { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="contenedor">
+    <h1>Locales y oficinas para la clínica · Logroño</h1>
+    <p class="actualizado" id="actualizado">Cargando datos…</p>
+    <p class="resumen" id="resumen"></p>
+    <div class="cifras" id="cifras"></div>
+  </div>
+</header>
+
+<section class="filtros" aria-label="Filtros">
+  <div class="contenedor">
+    <label class="campo">Zona
+      <select id="f-zona"><option value="">Todas</option></select>
+    </label>
+    <label class="campo">Presupuesto
+      <select id="f-presupuesto">
+        <option value="">Todos</option>
+        <option>En presupuesto</option>
+        <option>Negociable</option>
+        <option>Fuera de presupuesto</option>
+      </select>
+    </label>
+    <label class="campo">Tipo
+      <select id="f-tipo">
+        <option value="">Locales y oficinas</option>
+        <option>Local</option>
+        <option>Oficina</option>
+      </select>
+    </label>
+    <label class="campo">Puntuación mínima: <b id="f-nota-valor">1</b>
+      <input type="range" id="f-nota" min="1" max="10" value="1">
+    </label>
+    <label class="campo">Ordenar por
+      <select id="f-orden">
+        <option value="nota">Mejor puntuación</option>
+        <option value="precio">Precio más bajo</option>
+        <option value="superficie">Más metros</option>
+        <option value="reciente">Más recientes</option>
+      </select>
+    </label>
+    <label class="campo">Buscar
+      <input type="search" id="f-texto" placeholder="calle, barrio, palabra…">
+    </label>
+    <label class="casilla"><input type="checkbox" id="f-descartados"> Ver descartados</label>
+    <label class="casilla"><input type="checkbox" id="f-retirados"> Ver retirados</label>
+    <span class="contador" id="contador"></span>
+  </div>
+</section>
+
+<main>
+  <div class="contenedor">
+    <div class="rejilla" id="rejilla"></div>
+    <p class="vacio" id="vacio" hidden></p>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const ORDEN_ZONAS = ["La Cava", "Cascajos", "Yagüe", "Valdegastea", "Los Lirios", "Otra periferia", "Centro"];
+  let anuncios = [];
+
+  const euros = (n) => n == null ? "—" : new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 }).format(n) + " €";
+  const fecha = (txt) => {
+    if (!txt) return "";
+    const d = new Date(txt);
+    return isNaN(d) ? txt : d.toLocaleString("es-ES", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Madrid" });
+  };
+  const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const ia = (a) => a.ia || {};
+  const viable = (a) => a.activo && a.ia && !a.ia.descartado;
+
+  function claseNota(n) {
+    if (n == null) return "sin";
+    return n >= 7 ? "alta" : n >= 5 ? "media" : "baja";
+  }
+  function clasePresupuesto(p) {
+    return p === "En presupuesto" ? "ok" : p === "Negociable" ? "neg" : p ? "mal" : "";
+  }
+
+  function tarjeta(a) {
+    const e = ia(a);
+    const nota = e.puntuacion;
+    const clases = ["tarjeta"];
+    if (e.descartado) clases.push("descartado");
+    if (!a.activo) clases.push("retirado");
+    const marcas = [];
+    if (a.nuevo) marcas.push('<span class="marca nuevo">Nuevo</span>');
+    if ((a.bajada_precio || 0) < 0) marcas.push(`<span class="marca baja">Bajada ${euros(-a.bajada_precio)}</span>`);
+    if (!a.activo) marcas.push('<span class="marca">Retirado</span>');
+    const datos = [
+      a.superficie_m2 ? `${Math.round(a.superficie_m2)} m²` : null,
+      a.superficie_m2 && a.precio_actual ? `${(a.precio_actual / a.superficie_m2).toFixed(1).replace(".", ",")} €/m²` : null,
+      a.tipo,
+      a.planta ? (a.planta === "bj" ? "Planta baja" : a.planta === "en" ? "Entreplanta" : `Planta ${esc(a.planta)}`) : null,
+      a.ascensor === true ? "Con ascensor" : null,
+      e.despachos_estimados && e.despachos_estimados !== "No especificado" ? `${esc(e.despachos_estimados)} despachos` : null,
+    ].filter(Boolean);
+    const pastillas = [];
+    if (e.zona_normalizada) pastillas.push(`<span class="pastilla">${esc(e.zona_normalizada)}</span>`);
+    if (e.presupuesto_estado) pastillas.push(`<span class="pastilla ${clasePresupuesto(e.presupuesto_estado)}">${esc(e.presupuesto_estado)}</span>`);
+    (e.etiquetas || []).forEach((t) => pastillas.push(`<span class="pastilla">${esc(t)}</span>`));
+    const lugar = [a.direccion, a.barrio].filter(Boolean).map(esc).join(" · ");
+    const dias = a.dias_publicado != null ? `Visto hace ${a.dias_publicado} ${a.dias_publicado === 1 ? "día" : "días"}` : "";
+    return `
+      <article class="${clases.join(" ")}">
+        <div class="foto">
+          ${a.foto ? `<img src="${esc(a.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<div class="sin-foto">Sin foto</div>'}
+          <div class="nota ${claseNota(nota)}" title="Puntuación">${nota != null ? esc(nota) : "Sin<br>nota"}</div>
+          <div class="marcas">${marcas.join("")}</div>
+        </div>
+        <div class="cuerpo">
+          <div class="precio">${euros(a.precio_actual)} <small>/mes</small></div>
+          <p class="titulo">${esc(a.titulo || a.direccion || "Anuncio " + a.id)}</p>
+          ${lugar ? `<div class="datos">${lugar}</div>` : ""}
+          <div class="datos">${datos.map((d) => `<span>${d}</span>`).join("")}</div>
+          ${pastillas.length ? `<div class="pastillas">${pastillas.join("")}</div>` : ""}
+          ${e.descartado && e.motivo_descarte ? `<div class="descarte">Descartado: ${esc(e.motivo_descarte)}</div>` : ""}
+          ${e.resumen_sanitario ? `<p class="sanitario">${esc(e.resumen_sanitario)}</p>` : (!a.ia ? '<p class="sanitario">Pendiente de evaluar.</p>' : "")}
+          <div class="pie"><span>${dias}</span><a href="${esc(a.url)}" target="_blank" rel="noopener">Ver en Idealista</a></div>
+        </div>
+      </article>`;
+  }
+
+  function pintar() {
+    const zona = $("f-zona").value;
+    const presupuesto = $("f-presupuesto").value;
+    const tipo = $("f-tipo").value;
+    const notaMin = Number($("f-nota").value);
+    const verDescartados = $("f-descartados").checked;
+    const verRetirados = $("f-retirados").checked;
+    const texto = $("f-texto").value.trim().toLowerCase();
+    $("f-nota-valor").textContent = notaMin;
+
+    let lista = anuncios.filter((a) => {
+      const e = ia(a);
+      if (!verRetirados && !a.activo) return false;
+      if (!verDescartados && e.descartado) return false;
+      if (zona && e.zona_normalizada !== zona) return false;
+      if (presupuesto && e.presupuesto_estado !== presupuesto) return false;
+      if (tipo && a.tipo !== tipo) return false;
+      if (notaMin > 1 && (e.puntuacion || 0) < notaMin) return false;
+      if (texto) {
+        const todo = [a.titulo, a.direccion, a.barrio, a.distrito, a.descripcion, e.resumen_sanitario, e.zona_normalizada, ...(e.etiquetas || [])].join(" ").toLowerCase();
+        if (!todo.includes(texto)) return false;
+      }
+      return true;
+    });
+
+    const orden = $("f-orden").value;
+    const comparar = {
+      nota: (x, y) => (ia(y).puntuacion || 0) - (ia(x).puntuacion || 0) || (x.precio_actual || 0) - (y.precio_actual || 0),
+      precio: (x, y) => (x.precio_actual ?? 1e9) - (y.precio_actual ?? 1e9),
+      superficie: (x, y) => (y.superficie_m2 || 0) - (x.superficie_m2 || 0),
+      reciente: (x, y) => String(y.fecha_primera_vez || "").localeCompare(String(x.fecha_primera_vez || "")),
+    }[orden];
+    lista = lista.slice().sort((x, y) => (y.activo - x.activo) || (viable(y) - viable(x)) || comparar(x, y));
+
+    $("rejilla").innerHTML = lista.map(tarjeta).join("");
+    $("contador").textContent = `${lista.length} de ${anuncios.length} anuncios`;
+    const vacio = $("vacio");
+    vacio.hidden = lista.length > 0;
+    vacio.textContent = anuncios.length
+      ? "Ningún anuncio cumple estos filtros. Prueba a quitar alguno o a marcar «Ver descartados»."
+      : "Todavía no hay anuncios. Aparecerán aquí tras la primera búsqueda automática.";
+  }
+
+  function cabecera(datos) {
+    $("actualizado").textContent = datos.ultima_actualizacion
+      ? `Última búsqueda: ${fecha(datos.ultima_actualizacion)}`
+      : "Aún no se ha hecho ninguna búsqueda.";
+    $("resumen").textContent = datos.resumen_diario || "";
+    const activos = anuncios.filter((a) => a.activo);
+    const cifras = [
+      [activos.filter(viable).length, "viables"],
+      [activos.filter((a) => viable(a) && ia(a).presupuesto_estado === "En presupuesto").length, "en presupuesto"],
+      [activos.filter((a) => a.nuevo).length, "nuevos hoy"],
+      [activos.length, "anuncios activos"],
+    ];
+    $("cifras").innerHTML = cifras.map(([n, t]) => `<div class="cifra"><b>${n}</b><span>${t}</span></div>`).join("");
+  }
+
+  function rellenarZonas() {
+    const presentes = new Set(anuncios.map((a) => ia(a).zona_normalizada).filter(Boolean));
+    const zonas = [...ORDEN_ZONAS.filter((z) => presentes.has(z)), ...[...presentes].filter((z) => !ORDEN_ZONAS.includes(z)).sort()];
+    $("f-zona").insertAdjacentHTML("beforeend", zonas.map((z) => `<option>${esc(z)}</option>`).join(""));
+  }
+
+  ["f-zona", "f-presupuesto", "f-tipo", "f-nota", "f-orden", "f-texto", "f-descartados", "f-retirados"].forEach((id) =>
+    $(id).addEventListener("input", pintar)
+  );
+
+  fetch("datos.json?v=" + Date.now(), { cache: "no-store" })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((datos) => {
+      anuncios = Array.isArray(datos) ? datos : (datos.anuncios || []);
+      cabecera(Array.isArray(datos) ? {} : datos);
+      rellenarZonas();
+      pintar();
+    })
+    .catch((err) => {
+      $("actualizado").textContent = "No se han podido cargar los datos (" + err.message + ").";
+    });
+})();
+</script>
+</body>
+</html>

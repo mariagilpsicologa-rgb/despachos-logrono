@@ -35,7 +35,8 @@ ZONA_HORARIA = ZoneInfo("Europe/Madrid")
 #   Locales:  https://www.idealista.com/alquiler-locales/logrono-la-rioja/con-precio-hasta_1200/
 #   Oficinas: https://www.idealista.com/alquiler-oficinas/logrono-la-rioja/con-precio-hasta_1200/
 ACTOR_ID = "igolaizola/idealista-scraper"
-PRECIO_MAXIMO = 1200
+PRECIO_MAXIMO = 1200  # filtro de la búsqueda en Idealista (sus tramos de precio van de 100 en 100)
+PRECIO_DESCARTE = 1150  # por encima de esto el anuncio se descarta sin gastar una consulta a Gemini
 BUSQUEDAS = [
     {
         "tipo": "Local",
@@ -60,6 +61,8 @@ TIMEOUT_LLAMADA_GEMINI_MS = 60_000
 MODELO_GEMINI = "gemini-3.5-flash-lite"
 # Errores de modelo o de clave: no tiene sentido reintentar.
 ERRORES_GEMINI_FATALES = {401, 403, 404}
+# Versión de los criterios: si se cambia el PROMPT, súbela y los anuncios se vuelven a evaluar.
+VERSION_CRITERIOS = 2
 PROMPT = """
 Eres un analista inmobiliario especializado en normativa de Registro Sanitario para clínicas de psicología en La Rioja (Logroño).
 
@@ -67,8 +70,8 @@ Tu tarea es evaluar el siguiente anuncio inmobiliario y devolver ÚNICAMENTE un 
 
 CRITERIOS DEL CLIENTE:
 - Operación: Alquiler de local comercial u oficina INDEPENDIENTE (descartar despachos compartidos, coworkings o habitaciones dentro de otras clínicas).
-- Presupuesto: Ideal <= 1.000 €/mes. Aceptable como negociable entre 1.001 € y 1.200 €/mes. Descartar > 1.200 €/mes.
-- Superficie y capacidad: Máximo 100 m² (descartar si supera los 100 m²). Ideal con 3 despachos + sala de espera + aseo (aceptable si tiene al menos 2 despachos y superficie suficiente para 3, aprox. 70–100 m²).
+- Presupuesto: Ideal <= 1.000 €/mes. Aceptable como negociable hasta 1.150 €/mes. Descartar > 1.150 €/mes.
+- Capacidad: Ideal 3 despachos + sala de espera + aseo (aprox. >= 85 m²). Aceptable si tiene al menos 2 despachos y superficie suficiente (>= 75 m²).
 - Zonas prioritarias (buen aparcamiento): La Cava, Cascajos, Yagüe, Valdegastea, Los Lirios, La Estrella, El Arco, El Campillo, Zona Oeste.
 - Zonas a DESCARTAR: Centro de Logroño (Gran Vía, Espolón, Casco Antiguo, Laurel, Portales, Vara de Rey céntrico) o cualquier zona donde el aparcamiento sea muy difícil.
 - Estado: SOLO listos para entrar (acondicionados). Descartar locales en bruto, de obra, diáfanos sin baño o que requieran reforma integral.
@@ -80,7 +83,7 @@ CRITERIOS DE REGISTRO SANITARIO (LA RIOJA):
 DEVUELVE EXACTAMENTE ESTE JSON:
 {
   "puntuacion": <entero del 1 al 10>,
-  "descartado": <true si incumple zona, estado en bruto, compartido, >1200€ o >100m2, false si es viable>,
+  "descartado": <true si incumple zona, estado en bruto, compartido o >1150€, false si es viable>,
   "motivo_descarte": "<texto breve si descartado=true, o null>",
   "zona_normalizada": "<La Cava | Cascajos | Yagüe | Valdegastea | Los Lirios | Otra periferia | Centro>",
   "presupuesto_estado": "<En presupuesto | Negociable | Fuera de presupuesto>",
@@ -349,6 +352,7 @@ def evaluar(cliente: genai.Client, anuncio: dict) -> dict | None:
             ia["etiquetas"] = list(ia.get("etiquetas") or [])[:4]
             ia["descartado"] = bool(ia.get("descartado"))
             ia["modelo"] = MODELO_GEMINI
+            ia["version_criterios"] = VERSION_CRITERIOS
             ia["fecha_evaluacion"] = date.today().isoformat()
             return ia
         except errors.APIError as error:
@@ -363,8 +367,40 @@ def evaluar(cliente: genai.Client, anuncio: dict) -> dict | None:
     return None
 
 
+def descarte_por_precio(anuncio: dict) -> dict:
+    """Evaluación fija para lo que pasa de PRECIO_DESCARTE: no hace falta preguntar a Gemini."""
+    return {
+        "puntuacion": 1,
+        "descartado": True,
+        "motivo_descarte": f"Precio superior a {PRECIO_DESCARTE} €/mes",
+        "zona_normalizada": None,
+        "presupuesto_estado": "Fuera de presupuesto",
+        "despachos_estimados": "No especificado",
+        "etiquetas": [],
+        "resumen_sanitario": "Descartado automáticamente por precio, sin análisis.",
+        "modelo": "regla de precio",
+        "version_criterios": VERSION_CRITERIOS,
+        "fecha_evaluacion": date.today().isoformat(),
+    }
+
+
+def necesita_evaluacion(anuncio: dict) -> bool:
+    ia = anuncio.get("ia")
+    if not ia or ia.get("version_criterios") != VERSION_CRITERIOS:
+        return True
+    # Descartado por precio pero ha bajado por debajo del límite: se evalúa de verdad.
+    return ia.get("modelo") == "regla de precio" and (anuncio.get("precio_actual") or 0) <= PRECIO_DESCARTE
+
+
 def evaluar_pendientes(api_key: str, anuncios: list[dict]) -> int:
-    pendientes = [a for a in anuncios if a.get("activo") and not a.get("ia")]
+    pendientes = []
+    for a in anuncios:
+        if not a.get("activo") or not necesita_evaluacion(a):
+            continue
+        if (a.get("precio_actual") or 0) > PRECIO_DESCARTE:
+            a["ia"] = descarte_por_precio(a)
+        else:
+            pendientes.append(a)
     if not pendientes:
         log("No hay anuncios nuevos que evaluar con Gemini.")
         return 0
