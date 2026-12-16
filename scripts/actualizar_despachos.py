@@ -37,6 +37,7 @@ ZONA_HORARIA = ZoneInfo("Europe/Madrid")
 ACTOR_ID = "igolaizola/idealista-scraper"
 PRECIO_MAXIMO = 1200  # filtro de la búsqueda en Idealista (sus tramos de precio van de 100 en 100)
 PRECIO_DESCARTE = 1150  # por encima de esto el anuncio se descarta sin gastar una consulta a Gemini
+SUPERFICIE_MINIMA = 75  # m²; por debajo se descarta sin consultar a Gemini (criterio: al menos 75 m²)
 BUSQUEDAS = [
     {
         "tipo": "Local",
@@ -52,10 +53,10 @@ BUSQUEDAS = [
     },
 ]
 # Límites para que el workflow sea rápido y nunca se quede colgado.
-MAX_ANUNCIOS_POR_BUSQUEDA = 40
-TIEMPO_MAXIMO_APIFY = timedelta(seconds=240)  # Apify corta la búsqueda a los 4 minutos
-ESPERA_MAXIMA_APIFY = timedelta(seconds=300)  # y nosotros dejamos de esperar al minuto 5 pase lo que pase
-TIEMPO_MAXIMO_GEMINI_SEG = 9 * 60  # lo que no dé tiempo a evaluar se evalúa en la siguiente ejecución
+MAX_ANUNCIOS_POR_BUSQUEDA = 300  # Logroño no llega a tanto: así se leen todos los anuncios, no solo los más recientes
+TIEMPO_MAXIMO_APIFY = timedelta(seconds=360)  # Apify corta la búsqueda a los 6 minutos
+ESPERA_MAXIMA_APIFY = timedelta(seconds=420)  # y nosotros dejamos de esperar al minuto 7 pase lo que pase
+TIEMPO_MAXIMO_GEMINI_SEG = 12 * 60  # lo que no dé tiempo a evaluar se evalúa en la siguiente ejecución
 TIMEOUT_LLAMADA_GEMINI_MS = 60_000
 
 MODELO_GEMINI = "gemini-3.5-flash-lite"
@@ -370,19 +371,28 @@ def evaluar(cliente: genai.Client, anuncio: dict) -> dict | None:
     return None
 
 
-def descarte_por_precio(anuncio: dict) -> dict:
-    """Evaluación fija para lo que pasa de PRECIO_DESCARTE: no hace falta preguntar a Gemini."""
+def descarte_por_regla(anuncio: dict) -> dict | None:
+    """Evaluación fija para lo que incumple precio o superficie: no hace falta preguntar a Gemini."""
+    precio = anuncio.get("precio_actual") or 0
+    superficie = anuncio.get("superficie_m2")
+    if precio > PRECIO_DESCARTE:
+        motivo, presupuesto = f"Precio superior a {PRECIO_DESCARTE} €/mes", "Fuera de presupuesto"
+    elif superficie and superficie < SUPERFICIE_MINIMA:
+        motivo = f"Superficie de {round(superficie)} m², menos de los {SUPERFICIE_MINIMA} m² necesarios"
+        presupuesto = "En presupuesto" if precio <= 1000 else "Negociable"
+    else:
+        return None
     return {
         "puntuacion": 1,
         "descartado": True,
-        "motivo_descarte": f"Precio superior a {PRECIO_DESCARTE} €/mes",
+        "motivo_descarte": motivo,
         "zona_normalizada": None,
-        "presupuesto_estado": "Fuera de presupuesto",
+        "presupuesto_estado": presupuesto,
         "aparcamiento": None,
         "despachos_estimados": "No especificado",
         "etiquetas": [],
-        "resumen_sanitario": "Descartado automáticamente por precio, sin análisis.",
-        "modelo": "regla de precio",
+        "resumen_sanitario": "Descartado automáticamente por precio o superficie, sin análisis.",
+        "modelo": "regla",
         "version_criterios": VERSION_CRITERIOS,
         "fecha_evaluacion": date.today().isoformat(),
     }
@@ -392,8 +402,8 @@ def necesita_evaluacion(anuncio: dict) -> bool:
     ia = anuncio.get("ia")
     if not ia or ia.get("version_criterios") != VERSION_CRITERIOS:
         return True
-    # Descartado por precio pero ha bajado por debajo del límite: se evalúa de verdad.
-    return ia.get("modelo") == "regla de precio" and (anuncio.get("precio_actual") or 0) <= PRECIO_DESCARTE
+    # Descartado por regla pero ya no la incumple (p. ej. ha bajado de precio): se evalúa de verdad.
+    return str(ia.get("modelo", "")).startswith("regla") and descarte_por_regla(anuncio) is None
 
 
 def evaluar_pendientes(api_key: str, anuncios: list[dict]) -> int:
@@ -401,8 +411,9 @@ def evaluar_pendientes(api_key: str, anuncios: list[dict]) -> int:
     for a in anuncios:
         if not a.get("activo") or not necesita_evaluacion(a):
             continue
-        if (a.get("precio_actual") or 0) > PRECIO_DESCARTE:
-            a["ia"] = descarte_por_precio(a)
+        regla = descarte_por_regla(a)
+        if regla:
+            a["ia"] = regla
         else:
             pendientes.append(a)
     if not pendientes:
