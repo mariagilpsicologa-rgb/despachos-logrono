@@ -55,7 +55,7 @@ BUSQUEDAS = [
 MAX_ANUNCIOS_POR_BUSQUEDA = 40
 TIEMPO_MAXIMO_APIFY = timedelta(seconds=240)  # Apify corta la búsqueda a los 4 minutos
 ESPERA_MAXIMA_APIFY = timedelta(seconds=300)  # y nosotros dejamos de esperar al minuto 5 pase lo que pase
-TIEMPO_MAXIMO_GEMINI_SEG = 6 * 60  # lo que no dé tiempo a evaluar se evalúa en la siguiente ejecución
+TIEMPO_MAXIMO_GEMINI_SEG = 9 * 60  # lo que no dé tiempo a evaluar se evalúa en la siguiente ejecución
 TIMEOUT_LLAMADA_GEMINI_MS = 60_000
 
 MODELO_GEMINI = "gemini-3.5-flash-lite"
