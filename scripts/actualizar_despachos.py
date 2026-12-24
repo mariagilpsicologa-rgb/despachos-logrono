@@ -9,6 +9,9 @@ Qué hace, en orden:
 3. Envía a Gemini SOLO los anuncios que aún no tienen evaluación ("ia").
 4. Escribe un resumen diario y guarda todo en datos.json (raíz del repositorio).
 
+Uso: python scripts/actualizar_despachos.py [alquiler|venta]
+  alquiler (por defecto) guarda en datos.json; venta (compra, sin tope de precio) en venta.json.
+
 Variables de entorno necesarias: APIFY_TOKEN y GEMINI_API_KEY.
 """
 
@@ -17,6 +20,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
@@ -28,7 +32,7 @@ from google import genai
 from google.genai import errors, types
 
 RAIZ = Path(__file__).resolve().parent.parent
-DATOS = RAIZ / "datos.json"
+DATOS = RAIZ / "datos.json"  # se cambia en configurar() según la operación
 ZONA_HORARIA = ZoneInfo("Europe/Madrid")
 
 # Actor de Apify para Idealista. Funciona con parámetros de búsqueda (no con URLs
@@ -98,6 +102,80 @@ DEVUELVE EXACTAMENTE ESTE JSON:
 }
 """
 
+# Compra: mismos criterios de local, zona, estado y registro sanitario, pero todavía sin tope de precio.
+VERSION_CRITERIOS_VENTA = 1
+PROMPT_VENTA = """
+Eres un analista inmobiliario especializado en normativa de Registro Sanitario para clínicas de psicología en La Rioja (Logroño).
+
+Tu tarea es evaluar el siguiente anuncio inmobiliario y devolver ÚNICAMENTE un objeto JSON válido, sin texto adicional.
+
+CRITERIOS DEL CLIENTE:
+- Operación: COMPRA de local comercial u oficina INDEPENDIENTE (descartar despachos compartidos, coworkings, garajes, trasteros, naves industriales o habitaciones dentro de otras clínicas).
+- Presupuesto: todavía sin tope definido. NO descartes por precio; en "presupuesto_estado" pon siempre "Sin tope definido".
+- Capacidad: Ideal 3 despachos + sala de espera + aseo (aprox. >= 85 m²). Aceptable si tiene al menos 2 despachos y superficie suficiente (>= 75 m²).
+- Zonas prioritarias (buen aparcamiento): La Cava, Cascajos, Yagüe, Valdegastea, Los Lirios, La Estrella, El Arco, El Campillo, Zona Oeste.
+- Zonas a DESCARTAR: Centro de Logroño (Gran Vía, Espolón, Casco Antiguo, Laurel, Portales, Vara de Rey céntrico) o cualquier zona donde el aparcamiento sea muy difícil.
+- Aparcamiento: los pacientes deben poder aparcar GRATIS y con facilidad cerca del local. Descartar si la calle o la zona está en aparcamiento regulado de pago (zona azul / ORA) o si solo hay parking de pago. Usa tu conocimiento de Logroño y lo que diga el anuncio; si no estás seguro, indícalo en "aparcamiento" como "No seguro".
+- Estado: SOLO listos para entrar (acondicionados). Descartar locales en bruto, de obra, diáfanos sin baño o que requieran reforma integral.
+
+CRITERIOS DE REGISTRO SANITARIO (LA RIOJA):
+- Imprescindible o muy positivo: planta baja a pie de calle (cota cero) o edificio con ascensor accesible sin barreras; aseo (ideal si menciona adaptado); ventilación/climatización; licencia de actividad previa (clínica, consulta, academia, oficina).
+- Señales de alerta (bajan nota): entreplanta sin ascensor, escalones insalvables en la entrada, sin baño, sin ventanas/ventilación.
+
+DEVUELVE EXACTAMENTE ESTE JSON:
+{
+  "puntuacion": <entero del 1 al 10>,
+  "descartado": <true si incumple zona, aparcamiento de pago, estado en bruto o compartido, false si es viable>,
+  "motivo_descarte": "<texto breve si descartado=true, o null>",
+  "zona_normalizada": "<La Cava | Cascajos | Yagüe | Valdegastea | Los Lirios | Otra periferia | Centro>",
+  "presupuesto_estado": "Sin tope definido",
+  "aparcamiento": "<Gratis y fácil | Gratis pero difícil | De pago (zona azul) | No seguro>",
+  "despachos_estimados": "<número o 'No especificado'>",
+  "etiquetas": ["<máximo 4 etiquetas cortas, ej: 'Cota cero', 'Ya fue clínica', 'Aseo adaptado', '3 despachos', 'Climatizado'>"],
+  "resumen_sanitario": "<2 frases directas explicando por qué encaja o qué habría que verificar en la visita para el registro sanitario>"
+}
+"""
+
+# Cada operación guarda en su propio archivo, que la web lee en su pestaña.
+OPERACIONES = {
+    "alquiler": {
+        "actor": "rent",
+        "archivo": "datos.json",
+        "ruta_url": "alquiler",
+        "precio_maximo": PRECIO_MAXIMO,
+        "precio_descarte": PRECIO_DESCARTE,
+        "prompt": PROMPT,
+        "version": VERSION_CRITERIOS,
+        "max_gemini": None,
+    },
+    "venta": {
+        "actor": "sale",
+        "archivo": "venta.json",
+        "ruta_url": "venta",
+        "precio_maximo": None,  # sin tope: Sergio quiere ver qué hay y cuánto cuesta
+        "precio_descarte": None,
+        "prompt": PROMPT_VENTA,
+        "version": VERSION_CRITERIOS_VENTA,
+        # El plan gratuito de Gemini da 500 consultas al día para todo: la carga inicial de
+        # venta se reparte en varias ejecuciones para no dejar sin cupo al alquiler.
+        "max_gemini": 150,
+    },
+}
+OP = OPERACIONES["alquiler"]
+
+
+class CuotaGeminiAgotada(Exception):
+    """Se ha acabado el cupo diario de Gemini: no tiene sentido seguir hoy."""
+
+
+def configurar(operacion: str) -> None:
+    global OP, DATOS
+    if operacion not in OPERACIONES:
+        sys.exit(f"Operación desconocida: {operacion}. Usa: {', '.join(OPERACIONES)}.")
+    OP = {**OPERACIONES[operacion], "nombre": operacion}
+    DATOS = RAIZ / OP["archivo"]
+
+
 CAMPOS_IA = (
     "puntuacion",
     "descartado",
@@ -135,7 +213,7 @@ def cargar_datos() -> dict:
     try:
         datos = json.loads(DATOS.read_text(encoding="utf-8") or "{}")
     except json.JSONDecodeError:
-        sys.exit("datos.json no es un JSON válido. Revísalo antes de volver a ejecutar.")
+        sys.exit(f"{DATOS.name} no es un JSON válido. Revísalo antes de volver a ejecutar.")
     if isinstance(datos, list):  # tolera un archivo que sea solo la lista de anuncios
         datos = {"anuncios": datos}
     return {**vacio, **datos}
@@ -198,17 +276,22 @@ def descargar_anuncios(token: str) -> tuple[dict[str, dict], set[str]]:
     anuncios: dict[str, dict] = {}
     tipos_completos: set[str] = set()
     for busqueda in BUSQUEDAS:
-        log(f"Inicio de la búsqueda de {busqueda['nombre']} en Idealista: {busqueda['url']}")
+        tope = OP["precio_maximo"]
+        url = busqueda["url"].replace("alquiler-", f"{OP['ruta_url']}-")
+        if not tope:
+            url = url.replace("con-precio-hasta_1200/", "")
+        log(f"Inicio de la búsqueda de {busqueda['nombre']} ({OP['nombre']}) en Idealista: {url}")
         entrada = {
-            "operation": "rent",
+            "operation": OP["actor"],
             "propertyType": busqueda["propertyType"],
             "country": "es",
             "location": "Logroño",
-            "maxPrice": str(PRECIO_MAXIMO),
             "maxItems": MAX_ANUNCIOS_POR_BUSQUEDA,
             "fetchDetails": False,  # solo el listado: entrar ficha por ficha es ~50 veces más lento
             "sortBy": "mostRecent",
         }
+        if tope:
+            entrada["maxPrice"] = str(tope)
         try:
             run = cliente.actor(ACTOR_ID).call(
                 run_input=entrada,
@@ -241,11 +324,11 @@ def descargar_anuncios(token: str) -> tuple[dict[str, dict], set[str]]:
             municipio = (anuncio.get("municipio") or "").lower()
             if municipio and "logro" not in municipio:
                 continue  # por si el actor amplía la búsqueda a municipios vecinos
-            if anuncio["precio_actual"] is not None and anuncio["precio_actual"] > PRECIO_MAXIMO:
+            if tope and anuncio["precio_actual"] is not None and anuncio["precio_actual"] > tope:
                 continue
             anuncios[anuncio["id"]] = anuncio
             total += 1
-        log(f"  {total} anuncios de {busqueda['nombre']} válidos (Logroño y hasta {PRECIO_MAXIMO} €).")
+        log(f"  {total} anuncios de {busqueda['nombre']} válidos (Logroño" + (f" y hasta {tope} €)." if tope else ")."))
         if estado == "SUCCEEDED" and len(items) < MAX_ANUNCIOS_POR_BUSQUEDA:
             tipos_completos.add(busqueda["tipo"])
         else:
@@ -324,7 +407,7 @@ def texto_anuncio(a: dict) -> str:
     datos = {
         "tipo": a["tipo"],
         "titulo": a["titulo"],
-        "precio_eur_mes": a["precio_actual"],
+        ("precio_eur_mes" if OP["actor"] == "rent" else "precio_venta_eur"): a["precio_actual"],
         "superficie_m2": a["superficie_m2"],
         "direccion": a["direccion"],
         "barrio": a["barrio"],
@@ -346,7 +429,7 @@ def evaluar(cliente: genai.Client, anuncio: dict) -> dict | None:
         try:
             respuesta = cliente.models.generate_content(
                 model=MODELO_GEMINI,
-                contents=PROMPT.strip() + "\n\n" + texto_anuncio(anuncio),
+                contents=OP["prompt"].strip() + "\n\n" + texto_anuncio(anuncio),
                 config=config,
             )
             evaluacion = json.loads(respuesta.text)
@@ -358,10 +441,12 @@ def evaluar(cliente: genai.Client, anuncio: dict) -> dict | None:
             ia["etiquetas"] = list(ia.get("etiquetas") or [])[:4]
             ia["descartado"] = bool(ia.get("descartado"))
             ia["modelo"] = MODELO_GEMINI
-            ia["version_criterios"] = VERSION_CRITERIOS
+            ia["version_criterios"] = OP["version"]
             ia["fecha_evaluacion"] = date.today().isoformat()
             return ia
         except errors.APIError as error:
+            if error.code == 429 and "per day" in str(error).lower():
+                raise CuotaGeminiAgotada(str(error)) from error
             if error.code in ERRORES_GEMINI_FATALES:
                 log(f"Error {error.code} de Gemini (modelo o clave API): {error}")
                 sys.exit("Proceso detenido: revisa el modelo de Gemini o el secreto GEMINI_API_KEY.")
@@ -377,11 +462,15 @@ def descarte_por_regla(anuncio: dict) -> dict | None:
     """Evaluación fija para lo que incumple precio o superficie: no hace falta preguntar a Gemini."""
     precio = anuncio.get("precio_actual") or 0
     superficie = anuncio.get("superficie_m2")
-    if precio > PRECIO_DESCARTE:
-        motivo, presupuesto = f"Precio superior a {PRECIO_DESCARTE} €/mes", "Fuera de presupuesto"
+    descarte = OP["precio_descarte"]
+    if descarte and precio > descarte:
+        motivo, presupuesto = f"Precio superior a {descarte} €/mes", "Fuera de presupuesto"
     elif superficie and superficie < SUPERFICIE_MINIMA:
         motivo = f"Superficie de {round(superficie)} m², menos de los {SUPERFICIE_MINIMA} m² necesarios"
-        presupuesto = "En presupuesto" if precio <= 1000 else "Negociable"
+        if not descarte:
+            presupuesto = "Sin tope definido"
+        else:
+            presupuesto = "En presupuesto" if precio <= 1000 else "Negociable"
     else:
         return None
     return {
@@ -395,14 +484,14 @@ def descarte_por_regla(anuncio: dict) -> dict | None:
         "etiquetas": [],
         "resumen_sanitario": "Descartado automáticamente por precio o superficie, sin análisis.",
         "modelo": "regla",
-        "version_criterios": VERSION_CRITERIOS,
+        "version_criterios": OP["version"],
         "fecha_evaluacion": date.today().isoformat(),
     }
 
 
 def necesita_evaluacion(anuncio: dict) -> bool:
     ia = anuncio.get("ia")
-    if not ia or ia.get("version_criterios") != VERSION_CRITERIOS:
+    if not ia or ia.get("version_criterios") != OP["version"]:
         return True
     # Descartado por regla pero ya no la incumple (p. ej. ha bajado de precio): se evalúa de verdad.
     return str(ia.get("modelo", "")).startswith("regla") and descarte_por_regla(anuncio) is None
@@ -421,6 +510,16 @@ def evaluar_pendientes(api_key: str, anuncios: list[dict]) -> int:
     if not pendientes:
         log("No hay anuncios nuevos que evaluar con Gemini.")
         return 0
+    # Primero lo que no está en el centro (que casi siempre se descarta por zona).
+    pendientes.sort(key=lambda a: any(
+        palabra in f"{a.get('barrio') or ''} {a.get('distrito') or ''}".lower()
+        for palabra in ("centro", "casco antiguo", "gran vía", "gran via")
+    ))
+    aplazados = 0
+    if OP["max_gemini"] and len(pendientes) > OP["max_gemini"]:
+        aplazados = len(pendientes) - OP["max_gemini"]
+        pendientes = pendientes[: OP["max_gemini"]]
+        log(f"Hay más anuncios pendientes que el máximo por ejecución; {aplazados} quedan para la próxima.")
     log(f"Evaluando {len(pendientes)} anuncios nuevos con Gemini ({MODELO_GEMINI})...")
     cliente = genai.Client(
         api_key=api_key, http_options=types.HttpOptions(timeout=TIMEOUT_LLAMADA_GEMINI_MS)
@@ -428,11 +527,19 @@ def evaluar_pendientes(api_key: str, anuncios: list[dict]) -> int:
     inicio = time.monotonic()
     total = len(pendientes)
 
+    cuota_agotada = threading.Event()
+
     def evaluar_uno(numero_anuncio: int, anuncio: dict) -> bool | None:
-        if time.monotonic() - inicio > TIEMPO_MAXIMO_GEMINI_SEG:
-            return None  # sin tiempo: queda para la próxima ejecución
+        if cuota_agotada.is_set() or time.monotonic() - inicio > TIEMPO_MAXIMO_GEMINI_SEG:
+            return None  # queda para la próxima ejecución
         log(f"  [{numero_anuncio}/{total}] Evaluando {anuncio['id']}: {(anuncio.get('titulo') or '')[:70]}")
-        ia = evaluar(cliente, anuncio)
+        try:
+            ia = evaluar(cliente, anuncio)
+        except CuotaGeminiAgotada:
+            if not cuota_agotada.is_set():
+                log("  Se ha acabado el cupo diario gratuito de Gemini; el resto se evalúa otro día.")
+            cuota_agotada.set()
+            return None
         if ia:
             anuncio["ia"] = ia
             return True
@@ -445,7 +552,7 @@ def evaluar_pendientes(api_key: str, anuncios: list[dict]) -> int:
     evaluados = sum(1 for r in resultados if r)
     sin_tiempo = sum(1 for r in resultados if r is None)
     if sin_tiempo:
-        log(f"  Tiempo máximo de Gemini alcanzado; {sin_tiempo} anuncios quedan para la próxima ejecución.")
+        log(f"  Sin tiempo o sin cupo de Gemini: {sin_tiempo} anuncios quedan para la próxima ejecución.")
     log(f"  {evaluados} de {len(pendientes)} evaluados.")
     return evaluados
 
@@ -493,6 +600,7 @@ def resumen_diario(anuncios: list[dict], nuevos: list[str]) -> str:
 # ---------------------------------------------------------------------------
 
 def main() -> None:
+    configurar(sys.argv[1] if len(sys.argv) > 1 else "alquiler")
     apify_token = leer_variable("APIFY_TOKEN")
     gemini_key = leer_variable("GEMINI_API_KEY")
 
@@ -500,7 +608,7 @@ def main() -> None:
     datos = cargar_datos()
     actuales, tipos_completos = descargar_anuncios(apify_token)
     if not actuales:
-        log("Ninguna búsqueda ha devuelto anuncios; datos.json se queda como estaba.")
+        log(f"Ninguna búsqueda ha devuelto anuncios; {DATOS.name} se queda como estaba.")
         return
     anuncios, nuevos = fusionar(datos.get("anuncios") or [], actuales, tipos_completos, ahora.date())
     log(f"{len(nuevos)} anuncios nuevos, {sum(1 for a in anuncios if not a['activo'])} retirados en total.")
@@ -520,11 +628,12 @@ def main() -> None:
         "resumen_diario": resumen_diario(anuncios, nuevos),
         "total_activos": sum(1 for a in anuncios if a.get("activo")),
         "total_viables": sum(1 for a in anuncios if es_viable(a)),
+        "operacion": OP["nombre"],
         "anuncios": anuncios,
     }
-    log(f"Guardando datos.json ({len(anuncios)} anuncios)...")
+    log(f"Guardando {DATOS.name} ({len(anuncios)} anuncios)...")
     guardar_datos(datos)
-    log("datos.json guardado.")
+    log(f"{DATOS.name} guardado.")
     log(datos["resumen_diario"])
 
 

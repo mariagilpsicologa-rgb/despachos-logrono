@@ -18,7 +18,7 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
@@ -34,21 +34,29 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-      - name: Buscar y evaluar locales
+      - name: Buscar y evaluar locales en alquiler
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python scripts/actualizar_despachos.py
+        run: python scripts/actualizar_despachos.py alquiler
 
-      - name: Guardar datos.json si ha cambiado
+      - name: Buscar y evaluar locales en venta
+        if: ${{ !cancelled() }}  # aunque falle el alquiler, se intenta la venta
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/actualizar_despachos.py venta
+
+      - name: Guardar los datos si han cambiado
+        if: ${{ !cancelled() }}
         run: |
-          if git diff --quiet -- datos.json && git ls-files --error-unmatch datos.json >/dev/null 2>&1; then
-            echo "datos.json no ha cambiado."
+          if [ -z "$(git status --porcelain -- datos.json venta.json)" ]; then
+            echo "Los datos no han cambiado."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add datos.json
+          git add datos.json venta.json
           git commit -m "Actualizar datos de despachos ($(TZ=Europe/Madrid date +'%Y-%m-%d %H:%M'))"
           git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"  # si otra ejecución guardó antes, gana la búsqueda más reciente (esta)
           git push origin "HEAD:${GITHUB_REF_NAME}"
