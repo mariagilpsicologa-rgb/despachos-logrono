@@ -21,6 +21,7 @@
     --acento: #2f5d8a;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body {
     margin: 0;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -37,6 +38,19 @@
   h1 { margin: 0 0 4px; font-size: 1.45rem; }
   .actualizado { color: var(--suave); font-size: .9rem; margin: 0; }
   .resumen { margin: 10px 0 0; font-size: 1rem; }
+  .pestanas { display: flex; gap: 6px; margin: 12px 0 4px; }
+  .pestana {
+    font: inherit; font-weight: 600; cursor: pointer; padding: 8px 18px; border-radius: 999px;
+    border: 1px solid var(--borde); background: var(--fondo); color: var(--texto);
+  }
+  .pestana.activa { background: var(--texto); border-color: var(--texto); color: #fff; }
+  details.precios { margin-top: 14px; background: var(--fondo); border: 1px solid var(--borde); border-radius: 10px; padding: 10px 14px; }
+  details.precios summary { cursor: pointer; font-weight: 600; }
+  .precios p { margin: 8px 0; font-size: .92rem; }
+  .precios table { border-collapse: collapse; font-size: .88rem; margin-top: 6px; width: 100%; max-width: 620px; }
+  .precios th, .precios td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--borde); }
+  .precios td.num, .precios th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .precios .nota-pie { color: var(--suave); font-size: .8rem; }
   .cifras { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
   .cifra {
     background: var(--fondo); border: 1px solid var(--borde); border-radius: 10px;
@@ -120,9 +134,17 @@
 <header>
   <div class="contenedor">
     <h1>Locales y oficinas para la clínica · Logroño</h1>
+    <div class="pestanas" role="tablist">
+      <button type="button" class="pestana" role="tab" data-modo="alquiler">Alquilar</button>
+      <button type="button" class="pestana" role="tab" data-modo="venta">Comprar</button>
+    </div>
     <p class="actualizado" id="actualizado">Cargando datos…</p>
     <p class="resumen" id="resumen"></p>
     <div class="cifras" id="cifras"></div>
+    <details class="precios" id="precios" hidden>
+      <summary id="precios-titulo">Precios de la zona</summary>
+      <div id="precios-cuerpo"></div>
+    </details>
   </div>
 </header>
 
@@ -131,7 +153,10 @@
     <label class="campo">Zona
       <select id="f-zona"><option value="">Todas</option></select>
     </label>
-    <label class="campo">Presupuesto
+    <label class="campo">Precio máximo (€)
+      <input type="search" inputmode="numeric" id="f-precio" placeholder="sin tope" style="min-width:110px;width:110px">
+    </label>
+    <label class="campo" id="campo-presupuesto">Presupuesto
       <select id="f-presupuesto">
         <option value="">Todos</option>
         <option>En presupuesto</option>
@@ -185,6 +210,8 @@
   const $ = (id) => document.getElementById(id);
   const ORDEN_ZONAS = ["La Cava", "Cascajos", "Yagüe", "Valdegastea", "Los Lirios", "Otra periferia", "Centro"];
   let anuncios = [];
+  let modo = location.hash === "#comprar" ? "venta" : "alquiler";
+  const ARCHIVOS = { alquiler: "datos.json", venta: "venta.json" };
   let vista = ""; // "", "viables", "presupuesto", "nuevos": la elige el recuadro pulsado
 
   const euros = (n) => n == null ? "—" : new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 }).format(n) + " €";
@@ -195,6 +222,14 @@
   };
   const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const ia = (a) => a.ia || {};
+  const eurosM2 = (n) => modo === "alquiler"
+    ? n.toFixed(1).replace(".", ",")
+    : new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 }).format(n);
+  const mediana = (xs) => {
+    const v = xs.slice().sort((x, y) => x - y);
+    const m = Math.floor(v.length / 2);
+    return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+  };
   const viable = (a) => a.activo && a.ia && !a.ia.descartado;
 
   function claseNota(n) {
@@ -217,7 +252,7 @@
     if (!a.activo) marcas.push('<span class="marca">Retirado</span>');
     const datos = [
       a.superficie_m2 ? `${Math.round(a.superficie_m2)} m²` : null,
-      a.superficie_m2 && a.precio_actual ? `${(a.precio_actual / a.superficie_m2).toFixed(1).replace(".", ",")} €/m²` : null,
+      a.superficie_m2 && a.precio_actual ? `${eurosM2(a.precio_actual / a.superficie_m2)} €/m²` : null,
       a.tipo,
       a.planta ? (a.planta === "bj" ? "Planta baja" : a.planta === "en" ? "Entreplanta" : `Planta ${esc(a.planta)}`) : null,
       a.ascensor === true ? "Con ascensor" : null,
@@ -243,7 +278,7 @@
           <div class="marcas">${marcas.join("")}</div>
         </div>
         <div class="cuerpo">
-          <div class="precio">${euros(a.precio_actual)} <small>/mes</small></div>
+          <div class="precio">${euros(a.precio_actual)} ${modo === "alquiler" ? "<small>/mes</small>" : ""}</div>
           <p class="titulo">${esc(a.titulo || a.direccion || "Anuncio " + a.id)}</p>
           ${lugar ? `<div class="datos">${lugar}</div>` : ""}
           <div class="datos">${datos.map((d) => `<span>${d}</span>`).join("")}</div>
@@ -264,6 +299,7 @@
     const verDescartados = $("f-descartados").checked;
     const verRetirados = $("f-retirados").checked;
     const texto = $("f-texto").value.trim().toLowerCase();
+    const precioMax = Number(String($("f-precio").value).replace(/[^0-9]/g, "")) || 0;
     $("f-nota-valor").textContent = notaMin;
 
     let lista = anuncios.filter((a) => {
@@ -271,11 +307,13 @@
       if (vista === "viables" && !viable(a)) return false;
       if (vista === "presupuesto" && !(viable(a) && e.presupuesto_estado === "En presupuesto")) return false;
       if (vista === "nuevos" && !(a.activo && a.nuevo)) return false;
+      if (vista === "pendientes" && !(a.activo && !a.ia)) return false;
       if (!verRetirados && !a.activo) return false;
       if (!verDescartados && e.descartado) return false;
       if (zona && e.zona_normalizada !== zona) return false;
       if (presupuesto && e.presupuesto_estado !== presupuesto) return false;
       if (tipo && a.tipo !== tipo) return false;
+      if (precioMax && (a.precio_actual == null || a.precio_actual > precioMax)) return false;
       if (aparcamiento === "gratis" && !String(e.aparcamiento || "").startsWith("Gratis")) return false;
       if (aparcamiento === "facil" && e.aparcamiento !== "Gratis y fácil") return false;
       if (notaMin > 1 && (e.puntuacion || 0) < notaMin) return false;
@@ -313,10 +351,13 @@
     const activos = anuncios.filter((a) => a.activo);
     const cifras = [
       [activos.filter(viable).length, "viables", "viables"],
-      [activos.filter((a) => viable(a) && ia(a).presupuesto_estado === "En presupuesto").length, "en presupuesto", "presupuesto"],
+      modo === "alquiler"
+        ? [activos.filter((a) => viable(a) && ia(a).presupuesto_estado === "En presupuesto").length, "en presupuesto", "presupuesto"]
+        : null,
       [activos.filter((a) => a.nuevo).length, "nuevos", "nuevos"],
       [activos.length, "anuncios activos", "todos"],
-    ];
+      [activos.filter((a) => !a.ia).length, "pendientes de evaluar", "pendientes"],
+    ].filter((c) => c && (c[2] !== "pendientes" || c[0] > 0));
     $("cifras").innerHTML = cifras.map(([n, t, v]) =>
       `<button type="button" class="cifra" data-vista="${v}" title="Ver ${t}"><b>${n}</b><span>${t}</span></button>`).join("");
     document.querySelectorAll("button.cifra").forEach((b) => b.addEventListener("click", () => {
@@ -324,34 +365,93 @@
       vista = v === "todos" || v === vista ? "" : v;
       if (v === "todos") { $("f-descartados").checked = true; }
       if (vista) { $("f-descartados").checked = false; }
-      ["f-zona", "f-presupuesto", "f-aparcamiento", "f-tipo", "f-texto"].forEach((id) => { $(id).value = ""; });
+      limpiarFiltros();
       $("f-nota").value = 1;
       pintar();
       $("rejilla").scrollIntoView({ behavior: "smooth", block: "start" });
     }));
   }
 
+  function limpiarFiltros() {
+    ["f-zona", "f-presupuesto", "f-aparcamiento", "f-tipo", "f-texto", "f-precio"].forEach((id) => { $(id).value = ""; });
+    $("f-nota").value = 1;
+  }
+
+  // Precio medio (mediana) y €/m² por barrio, para saber qué es caro y qué es barato.
+  function precios() {
+    const conDatos = anuncios.filter((a) => a.activo && a.precio_actual && a.superficie_m2);
+    const caja = $("precios");
+    caja.hidden = conDatos.length < 3;
+    if (caja.hidden) return;
+    const unidad = modo === "alquiler" ? " al mes" : "";
+    const resumenDe = (lista) => `${lista.length} anuncios: precio típico ${euros(mediana(lista.map((a) => a.precio_actual)))}${unidad}, `
+      + `${eurosM2(mediana(lista.map((a) => a.precio_actual / a.superficie_m2)))} €/m²`;
+    const grandes = conDatos.filter((a) => a.superficie_m2 >= 75);
+    $("precios-titulo").textContent = modo === "alquiler" ? "Precios de alquiler en Logroño" : "Precios de compra en Logroño";
+    const grupos = {};
+    conDatos.forEach((a) => { const b = a.barrio || a.distrito || "Sin barrio"; (grupos[b] = grupos[b] || []).push(a); });
+    const filas = Object.entries(grupos)
+      .filter(([, l]) => l.length >= 3)
+      .map(([b, l]) => [b, l.length, mediana(l.map((a) => a.precio_actual)), mediana(l.map((a) => a.precio_actual / a.superficie_m2))])
+      .sort((x, y) => x[3] - y[3]);
+    $("precios-cuerpo").innerHTML = `
+      <p><b>Todos:</b> ${resumenDe(conDatos)}.</p>
+      ${grandes.length >= 3 ? `<p><b>De 75 m² o más:</b> ${resumenDe(grandes)}.</p>` : ""}
+      ${filas.length ? `<table>
+        <thead><tr><th>Barrio (según Idealista)</th><th class="num">Anuncios</th><th class="num">Precio típico</th><th class="num">€/m²</th></tr></thead>
+        <tbody>${filas.map(([b, n, p, m]) => `<tr><td>${esc(b)}</td><td class="num">${n}</td><td class="num">${euros(p)}</td><td class="num">${eurosM2(m)}</td></tr>`).join("")}</tbody>
+      </table>` : ""}
+      <p class="nota-pie">Precio típico = el del medio (mediana), para que un anuncio muy caro no lo distorsione. Solo anuncios activos con precio y metros; barrios con al menos 3 anuncios.</p>`;
+  }
+
   function rellenarZonas() {
+    $("f-zona").innerHTML = '<option value="">Todas</option>';
     const presentes = new Set(anuncios.map((a) => ia(a).zona_normalizada).filter(Boolean));
     const zonas = [...ORDEN_ZONAS.filter((z) => presentes.has(z)), ...[...presentes].filter((z) => !ORDEN_ZONAS.includes(z)).sort()];
     $("f-zona").insertAdjacentHTML("beforeend", zonas.map((z) => `<option>${esc(z)}</option>`).join(""));
   }
 
-  ["f-zona", "f-presupuesto", "f-aparcamiento", "f-tipo", "f-nota", "f-orden", "f-texto", "f-descartados", "f-retirados"].forEach((id) =>
+  ["f-zona", "f-precio", "f-presupuesto", "f-aparcamiento", "f-tipo", "f-nota", "f-orden", "f-texto", "f-descartados", "f-retirados"].forEach((id) =>
     $(id).addEventListener("input", pintar)
   );
 
-  fetch("datos.json?v=" + Date.now(), { cache: "no-store" })
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((datos) => {
-      anuncios = Array.isArray(datos) ? datos : (datos.anuncios || []);
-      cabecera(Array.isArray(datos) ? {} : datos);
-      rellenarZonas();
-      pintar();
-    })
-    .catch((err) => {
-      $("actualizado").textContent = "No se han podido cargar los datos (" + err.message + ").";
+  function cargar() {
+    document.querySelectorAll(".pestana").forEach((b) => {
+      b.classList.toggle("activa", b.dataset.modo === modo);
+      b.setAttribute("aria-selected", b.dataset.modo === modo);
     });
+    $("campo-presupuesto").hidden = modo === "venta";
+    vista = "";
+    limpiarFiltros();
+    anuncios = [];
+    $("rejilla").innerHTML = "";
+    $("cifras").innerHTML = "";
+    $("resumen").textContent = "";
+    $("actualizado").textContent = "Cargando datos…";
+    fetch(ARCHIVOS[modo] + "?v=" + Date.now(), { cache: "no-store" })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((datos) => {
+        anuncios = Array.isArray(datos) ? datos : (datos.anuncios || []);
+        cabecera(Array.isArray(datos) ? {} : datos);
+        rellenarZonas();
+        precios();
+        pintar();
+      })
+      .catch((err) => {
+        $("actualizado").textContent = "No se han podido cargar los datos (" + err.message + ").";
+        $("precios").hidden = true;
+        pintar();
+      });
+  }
+
+  document.querySelectorAll(".pestana").forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.modo === modo) return;
+    modo = b.dataset.modo;
+    history.replaceState(null, "", modo === "venta" ? "#comprar" : location.pathname + location.search);
+    cargar();
+  }));
+
+  cargar();
 })();
 </script>
 </body>
